@@ -83,7 +83,8 @@ export function checkSkins(ctx: Context, skins: readonly DataFile<Skin>[]): void
 
 /**
  * What an army skin may bring besides tile images: its own Sztab (only on a skin of every tile), HP markers (one per
- * Sztab or Obiekt, in the skin's folder) and mechanic pictures (each replacing a default picture, same file name).
+ * Sztab or Obiekt, in the skin's folder), mechanic pictures (each replacing a default picture, same file name) and
+ * marker pictures (for a known marker type, only the image kinds it has, `markers/<id>.png` or `markers/<id>_blank.png`).
  */
 function checkSkinExtras(ctx: Context, file: string, skin: Skin, army: Army, folder: string): void {
 	const tiles = army.tiles ?? [];
@@ -126,6 +127,25 @@ function checkSkinExtras(ctx: Context, file: string, skin: Skin, army: Army, fol
 		const expected = `${folder}/mechanics/${original.split('/').at(-1) ?? ''}`;
 		if (image !== expected) {
 			ctx.report('E_SKIN_IMAGE_PATH', file, path, `expected "${expected}", got "${image}"`);
+		}
+	}
+	for (const [markerId, images] of Object.entries(skin.markers ?? {})) {
+		const path = `markers.${markerId}`;
+		const marker = ctx.markers.get(markerId);
+		if (marker === undefined) {
+			ctx.report('E_SKIN_MARKER', file, path, `"${markerId}" is no marker type`);
+			continue;
+		}
+		for (const kind of ['front', 'blank'] as const) {
+			const image = images[kind];
+			if (image === undefined) continue;
+			if (marker.images?.[kind] === undefined) {
+				ctx.report('E_SKIN_MARKER', file, `${path}.${kind}`, `${markerId} has no ${kind} image to replace`);
+			}
+			const expected = `${folder}/markers/${markerId}${kind === 'blank' ? '_blank' : ''}.png`;
+			if (image !== expected) {
+				ctx.report('E_SKIN_IMAGE_PATH', file, `${path}.${kind}`, `expected "${expected}", got "${image}"`);
+			}
 		}
 	}
 }

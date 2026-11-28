@@ -34,8 +34,22 @@ export const SkinTile = z.strictObject({
 export type SkinTile = z.infer<typeof SkinTile>;
 
 /**
+ * A skin's own picture of one marker type, used on the skin's tiles: `front` = the finished marker (Rana, Sieć),
+ * `blank` = the disc on which the app draws the value (Inicjatywa).
+ */
+export const SkinMarker = z
+	.strictObject({
+		front: AssetRef.optional(),
+		blank: AssetRef.optional(),
+	})
+	.refine((marker) => marker.front !== undefined || marker.blank !== undefined, {
+		message: 'a skin marker needs a front or a blank image',
+	});
+export type SkinMarker = z.infer<typeof SkinMarker>;
+
+/**
  * One skin of one army: a single tile (e.g. a Sztab skin), several tiles or the whole army. An army skin may also bring
- * its own HP markers and mechanic pictures.
+ * its own HP markers, mechanic pictures and marker pictures.
  */
 export const Skin = z
 	.strictObject({
@@ -65,6 +79,8 @@ export const Skin = z
 		// ? the skin's own drawing of mechanic pictures, keyed by the default picture it replaces; shown for this army
 		// only, always in its own colours (never recoloured like a mono glyph)
 		mechanic_images: z.record(AssetRef, AssetRef).optional(),
+		// ? the skin's own marker pictures, keyed by marker type id; used for markers lying on this skin's tiles
+		markers: z.record(Id, SkinMarker).optional(),
 	})
 	.meta({ id: 'Skin' });
 export type Skin = z.infer<typeof Skin>;

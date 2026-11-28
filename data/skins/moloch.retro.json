@@ -182,5 +182,16 @@
 		"mechanics/ranged_plus1_aura.png": "skins/moloch/retro/mechanics/ranged_plus1_aura.png",
 		"mechanics/start_battle.png": "skins/moloch/retro/mechanics/start_battle.png",
 		"mechanics/toughness.png": "skins/moloch/retro/mechanics/toughness.png"
+	},
+	"markers": {
+		"wound": {
+			"front": "skins/moloch/retro/markers/wound.png"
+		},
+		"net": {
+			"front": "skins/moloch/retro/markers/net.png"
+		},
+		"initiative": {
+			"blank": "skins/moloch/retro/markers/initiative_blank.png"
+		}
 	}
 }

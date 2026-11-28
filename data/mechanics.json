@@ -164,7 +164,30 @@
 			"official": true,
 			"description": {
 				"pl": "Wskazuje kierunek działania Modułu: jego efekt obejmuje jednostkę na sąsiednim polu w tym kierunku. Połączenie dalekiego zasięgu obejmuje także pole za nim, niezależnie od tego, co stoi na pierwszym. Moduł bez połączeń działa na całą planszę."
-			}
+			},
+			"images": [
+				{
+					"image": "mechanics/module_link.png"
+				}
+			]
+		},
+		{
+			"id": "module_core",
+			"kind": "connector",
+			"name": {
+				"pl": "Rdzeń modułu"
+			},
+			"placement": ["center"],
+			"tile_categories": ["module", "object", "technology", "swap"],
+			"official": true,
+			"description": {
+				"pl": "Środek Modułu, w którym zapisany jest jego efekt. Efekt obejmuje jednostki wskazane przez Połączenia modułu."
+			},
+			"images": [
+				{
+					"image": "mechanics/module_core.png"
+				}
+			]
 		},
 		{
 			"id": "initiative",

@@ -119,5 +119,16 @@
 		"mechanics/ranged.png": "skins/borgo/retro/mechanics/ranged.png",
 		"mechanics/start_battle.png": "skins/borgo/retro/mechanics/start_battle.png",
 		"mechanics/toughness.png": "skins/borgo/retro/mechanics/toughness.png"
+	},
+	"markers": {
+		"wound": {
+			"front": "skins/borgo/retro/markers/wound.png"
+		},
+		"net": {
+			"front": "skins/borgo/retro/markers/net.png"
+		},
+		"initiative": {
+			"blank": "skins/borgo/retro/markers/initiative_blank.png"
+		}
 	}
 }
