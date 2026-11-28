@@ -147,5 +147,16 @@
 		"mechanics/snipe.png": "skins/hegemonia/retro/mechanics/snipe.png",
 		"mechanics/start_battle.png": "skins/hegemonia/retro/mechanics/start_battle.png",
 		"mechanics/toughness.png": "skins/hegemonia/retro/mechanics/toughness.png"
+	},
+	"markers": {
+		"wound": {
+			"front": "skins/hegemonia/retro/markers/wound.png"
+		},
+		"net": {
+			"front": "skins/hegemonia/retro/markers/net.png"
+		},
+		"initiative": {
+			"blank": "skins/hegemonia/retro/markers/initiative_blank.png"
+		}
 	}
 }

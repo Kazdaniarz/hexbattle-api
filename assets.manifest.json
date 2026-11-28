@@ -239,8 +239,8 @@
 		},
 		"markers/initiative_blank.png": {
 			"source": "core/blank-init-badge.png",
-			"sha256": "49352c0e43ba724e799aa7e1361eb7cad3ac550236edaf1e0ebecfaa0bc76668",
-			"bytes": 69437,
+			"sha256": "068556eada52ca803053d09ead23cea511feb1571fda14b08f91e3e529a88317",
+			"bytes": 47467,
 			"width": 206,
 			"height": 204
 		},
@@ -259,10 +259,10 @@
 			"height": 430
 		},
 		"mechanics/armor.png": {
-			"sha256": "42b3fbe203b6129adfa3c968148571af73d57cd7e63179c93f0fc0f46dc3a465",
-			"bytes": 70871,
-			"width": 891,
-			"height": 771
+			"sha256": "c56b7c62f9a5b2a14ccb83e10522f0f0fd1b944b9713018023be50557b0bda5f",
+			"bytes": 91813,
+			"width": 1044,
+			"height": 902
 		},
 		"mechanics/convert_attack.png": {
 			"sha256": "b857c63032c26215e1b8a7d201566b1b3227d9ca987b0587f267ea7481f08f41",
@@ -277,10 +277,10 @@
 			"height": 771
 		},
 		"mechanics/explosion.png": {
-			"sha256": "287634b1abf4e8f11dc43b1b564896dc553a948eac8cc66c63a547e7dfc42377",
-			"bytes": 59990,
-			"width": 891,
-			"height": 771
+			"sha256": "3c10df8c836ebece627d4656c768c53d9ad4dd1e94bf0681d967741d1584222b",
+			"bytes": 82787,
+			"width": 1044,
+			"height": 902
 		},
 		"mechanics/extra_initiative.png": {
 			"sha256": "6745bb24c288333b4b9610c89e1abcbca227a890dcd63cad10ddcb78edf12017",
@@ -331,10 +331,10 @@
 			"height": 771
 		},
 		"mechanics/melee.png": {
-			"sha256": "7540d73c33aae67da9ec3dcb8220d27f246c30b578a38ade59db0fad3b91488d",
-			"bytes": 67083,
-			"width": 891,
-			"height": 771
+			"sha256": "1d8525affaa6e5728904260a08f57a5c438f284517e6f912e0dd0239d2c42592",
+			"bytes": 83174,
+			"width": 1044,
+			"height": 902
 		},
 		"mechanics/melee_plus1_aura.png": {
 			"sha256": "b95162f2d9425fcd92776e8c4be274d4309f605a24a8652af623d095737b74d0",
@@ -343,10 +343,22 @@
 			"height": 771
 		},
 		"mechanics/mobility.png": {
-			"sha256": "e270bd8c030c6be79aa001f2b9cc87b2d3e7f86643fd8045687d72c31de010ab",
-			"bytes": 59051,
-			"width": 891,
-			"height": 771
+			"sha256": "e261fcee3974065d35a7340187a6e6c190348075b15ba192d7f1ddd113b0d7cd",
+			"bytes": 81928,
+			"width": 1044,
+			"height": 902
+		},
+		"mechanics/module_core.png": {
+			"sha256": "3e5cf6cb0ec3e306126d6abe6cf334fb261deeed9ff09893adce050be3762552",
+			"bytes": 382344,
+			"width": 1044,
+			"height": 902
+		},
+		"mechanics/module_link.png": {
+			"sha256": "9e2884236b0012a7eb4ceef9b58ab7a2973a1519e8dcfb67d469d94f93a8e003",
+			"bytes": 140728,
+			"width": 1044,
+			"height": 902
 		},
 		"mechanics/move.png": {
 			"sha256": "75a02c741f43642cf059a1ad8d18536949233cf75481f3dbcbfa63f2f110cac0",
@@ -361,10 +373,10 @@
 			"height": 771
 		},
 		"mechanics/net.png": {
-			"sha256": "6656560a590fed0f3f4c544712f6862e8b25eb4dc9298c4a1d45f0e09bb44466",
-			"bytes": 177472,
-			"width": 891,
-			"height": 771
+			"sha256": "45b9d7f8d8dfc83a824ced6b0bfafe4ae56cb2aed97263c995e2059aa29f823d",
+			"bytes": 289781,
+			"width": 1044,
+			"height": 902
 		},
 		"mechanics/push.png": {
 			"sha256": "711c7f810ae0f1c18cce4db7b0b0ac5d52ea2d01b526ca6ccab254c087e07a5e",
@@ -373,10 +385,10 @@
 			"height": 771
 		},
 		"mechanics/ranged.png": {
-			"sha256": "df0ded8d2a41f628dcfd67717d1bdfa60a5a4d9c7165c90309c3d5c44a4f5152",
-			"bytes": 33440,
-			"width": 891,
-			"height": 771
+			"sha256": "1af9771a36e4919964f84227d6e28bded586e229e7337a468aafc0549fe5161e",
+			"bytes": 50449,
+			"width": 1044,
+			"height": 902
 		},
 		"mechanics/ranged_plus1_aura.png": {
 			"sha256": "83c0d284072d7deb77726ddea3db24121d280f7b85a9d70fbf7be5e9131931a3",
@@ -403,10 +415,10 @@
 			"height": 771
 		},
 		"mechanics/toughness.png": {
-			"sha256": "dc9c2d232687987559c9f0f74268c423a218719a634f49cc8dfc740226b7a26f",
-			"bytes": 54452,
-			"width": 891,
-			"height": 771
+			"sha256": "eccc594c8283797f568dd626a0347d4242317a5b0558662950e4e0eb18f3128a",
+			"bytes": 75613,
+			"width": 1044,
+			"height": 902
 		},
 		"moloch/back.png": {
 			"sha256": "82aa8b61006c4f49260a67d7056a3bd7067824640e1c3728becbaec12476d074",
@@ -791,6 +803,24 @@
 		"skins/borgo/retro/hp_marker.png": {
 			"sha256": "a9f903d8e434248d304a88d0d87cbc6db90ac3a628377fca97c3f05415f97c7b",
 			"bytes": 75157,
+			"width": 430,
+			"height": 430
+		},
+		"skins/borgo/retro/markers/initiative_blank.png": {
+			"sha256": "ffb89b8238939b6c9cb78e208b36122454cac7b0f6d991f09dde58f45b5662c4",
+			"bytes": 29728,
+			"width": 206,
+			"height": 204
+		},
+		"skins/borgo/retro/markers/net.png": {
+			"sha256": "955d17bbfec91f7a1501bc2bd9f7e5e34657dd11903c71434e25b31ccc8c9bf8",
+			"bytes": 80359,
+			"width": 430,
+			"height": 430
+		},
+		"skins/borgo/retro/markers/wound.png": {
+			"sha256": "c26000f0586a7fe52bccb71e207e1b26ecb3c5e5bb2e01b167174141ed9fb445",
+			"bytes": 27544,
 			"width": 430,
 			"height": 430
 		},
@@ -1207,6 +1237,24 @@
 			"bytes": 680774,
 			"width": 891,
 			"height": 771
+		},
+		"skins/hegemonia/retro/markers/initiative_blank.png": {
+			"sha256": "ffb89b8238939b6c9cb78e208b36122454cac7b0f6d991f09dde58f45b5662c4",
+			"bytes": 29728,
+			"width": 206,
+			"height": 204
+		},
+		"skins/hegemonia/retro/markers/net.png": {
+			"sha256": "955d17bbfec91f7a1501bc2bd9f7e5e34657dd11903c71434e25b31ccc8c9bf8",
+			"bytes": 80359,
+			"width": 430,
+			"height": 430
+		},
+		"skins/hegemonia/retro/markers/wound.png": {
+			"sha256": "c26000f0586a7fe52bccb71e207e1b26ecb3c5e5bb2e01b167174141ed9fb445",
+			"bytes": 27544,
+			"width": 430,
+			"height": 430
 		},
 		"skins/hegemonia/retro/mechanics/armor.png": {
 			"sha256": "10a40e019f24a5c7e8100fdee84df35eb6723e692f20365922bdd1300144fa5b",
@@ -1694,6 +1742,24 @@
 			"width": 891,
 			"height": 771
 		},
+		"skins/moloch/retro/markers/initiative_blank.png": {
+			"sha256": "ffb89b8238939b6c9cb78e208b36122454cac7b0f6d991f09dde58f45b5662c4",
+			"bytes": 29728,
+			"width": 206,
+			"height": 204
+		},
+		"skins/moloch/retro/markers/net.png": {
+			"sha256": "955d17bbfec91f7a1501bc2bd9f7e5e34657dd11903c71434e25b31ccc8c9bf8",
+			"bytes": 80359,
+			"width": 430,
+			"height": 430
+		},
+		"skins/moloch/retro/markers/wound.png": {
+			"sha256": "c26000f0586a7fe52bccb71e207e1b26ecb3c5e5bb2e01b167174141ed9fb445",
+			"bytes": 27544,
+			"width": 430,
+			"height": 430
+		},
 		"skins/moloch/retro/matka_front.png": {
 			"sha256": "40c01383e97d4bb80f91320984e69f612527b70bcaa6b6fc1e78b9fd19de17f9",
 			"bytes": 644555,
@@ -2179,6 +2245,24 @@
 			"bytes": 803494,
 			"width": 891,
 			"height": 771
+		},
+		"skins/posterunek/retro/markers/initiative_blank.png": {
+			"sha256": "ffb89b8238939b6c9cb78e208b36122454cac7b0f6d991f09dde58f45b5662c4",
+			"bytes": 29728,
+			"width": 206,
+			"height": 204
+		},
+		"skins/posterunek/retro/markers/net.png": {
+			"sha256": "955d17bbfec91f7a1501bc2bd9f7e5e34657dd11903c71434e25b31ccc8c9bf8",
+			"bytes": 80359,
+			"width": 430,
+			"height": 430
+		},
+		"skins/posterunek/retro/markers/wound.png": {
+			"sha256": "c26000f0586a7fe52bccb71e207e1b26ecb3c5e5bb2e01b167174141ed9fb445",
+			"bytes": 27544,
+			"width": 430,
+			"height": 430
 		},
 		"skins/posterunek/retro/mechanics/extra_initiative_aura.png": {
 			"sha256": "cab4cce281573fe3361b051bbf4da230824e21ce5a8a1ac1b2f482a078604c47",

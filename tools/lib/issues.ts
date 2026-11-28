@@ -80,6 +80,7 @@ export const ISSUE_CODES = {
 	E_SKIN_MECHANIC_IMAGE: 'skin mechanic picture replacing no default mechanic picture',
 	E_SKIN_NO_FRONT: 'a turn or badge spots on a skin tile without its own front image',
 	E_SKIN_BADGE: 'a skin badge spot pointing at no badge of the front face, or at one badge twice',
+	E_SKIN_MARKER: 'skin marker picture for an unknown marker type, or of an image kind the marker type does not have',
 	E_BOARD_SKIN_DUP: 'board skin id defined twice',
 	E_BOARD_SKIN_DEFAULT: 'not exactly one default board skin, or none in a release',
 	// ? images

@@ -103,6 +103,10 @@ export function collectAssetRefs(source: SourceData): Map<string, string> {
 		Object.values(data.mechanic_images ?? {}).forEach((ref) => {
 			add(file, ref);
 		});
+		Object.values(data.markers ?? {}).forEach((images) => {
+			add(file, images.front);
+			add(file, images.blank);
+		});
 	}
 	for (const { file, data } of source.boardSkins) {
 		add(file, data.image);

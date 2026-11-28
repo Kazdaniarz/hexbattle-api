@@ -586,6 +586,24 @@ const CASES: Case[] = [
 		},
 	},
 	{
+		code: 'E_SKIN_MARKER',
+		name: 'skin marker picture for an unknown marker type',
+		change: (s) =>
+			s.skins[0] && (s.skins[0].data.markers = { nic: { front: 'skins/testowa/wariant/markers/nic.png' } }),
+	},
+	{
+		code: 'E_SKIN_MARKER',
+		name: 'skin marker picture of an image kind the marker type does not have',
+		change: (s) =>
+			s.skins[0] &&
+			(s.skins[0].data.markers = { wound: { blank: 'skins/testowa/wariant/markers/wound_blank.png' } }),
+	},
+	{
+		code: 'E_SKIN_IMAGE_PATH',
+		name: 'skin marker picture under another name',
+		change: (s) => s.skins[0] && (s.skins[0].data.markers = { wound: { front: 'skins/testowa/wariant/rana.png' } }),
+	},
+	{
 		code: 'E_SKIN_NO_FRONT',
 		name: 'turn without a front image',
 		change: (s) => s.skins[0] && (s.skins[0].data.tiles = { 'testowa.sztab': { turn: 1 } }),

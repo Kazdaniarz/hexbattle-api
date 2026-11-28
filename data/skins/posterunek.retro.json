@@ -115,5 +115,16 @@
 		"mechanics/redirect_module.png": "skins/posterunek/retro/mechanics/redirect_module.png",
 		"mechanics/snipe.png": "skins/posterunek/retro/mechanics/snipe.png",
 		"mechanics/start_battle.png": "skins/posterunek/retro/mechanics/start_battle.png"
+	},
+	"markers": {
+		"wound": {
+			"front": "skins/posterunek/retro/markers/wound.png"
+		},
+		"net": {
+			"front": "skins/posterunek/retro/markers/net.png"
+		},
+		"initiative": {
+			"blank": "skins/posterunek/retro/markers/initiative_blank.png"
+		}
 	}
 }

@@ -2,6 +2,13 @@
 
 Data releases of the HexBattle Online data API (`dataset_version` in `/v1/index.json`). Dates are Europe/Warsaw dates.
 
+## 0.6.0 – 2026-11-28
+
+- Skórki „Retro” mają własne znaczniki: Rana i Sieć (`front`) oraz krążek Inicjatywy (`blank`) dla wszystkich czterech armii – nowe pole skórki `markers` (`@hexbattle/schema` 1.0.0)
+- Obrazy Modułu: `module_link` (Połączenie modułu) ma obraz, nowa mechanika `module_core` (Rdzeń modułu) z obrazem rdzenia – Moduł rysuje się z rdzenia i połączeń na jego krawędziach
+- Ostrzejsze obrazy mechanik: Cios, Strzał, Sieć, Pancerz, Wytrzymałość, Mobilność, Wybuch; ostrzejszy krążek Inicjatywy
+- `@hexbattle/schema` 1.0.0 zawiera też limit długości zapytań z 0.9.1 (najwyżej 30 wartości na listę, każda do 64 znaków)
+
 ## 0.5.0 – 2026-11-22
 
 - Skórki armii „Retro” (Neuroshima Hex 2.0) dla wszystkich czterech armii – wszystkie żetony i własny rewers, z obrotem (`turn`) i miejscami odznak (`badges`) tam, gdzie grafika różni się od danych
