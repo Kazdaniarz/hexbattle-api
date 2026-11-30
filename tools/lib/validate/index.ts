@@ -4,7 +4,7 @@
 import type { Lang } from '@hexbattle/schema';
 import type { SourceData } from '../data-files.ts';
 import type { Issue } from '../issues.ts';
-import { checkArmy } from './army.ts';
+import { checkArmy, checkReleaseOrder } from './army.ts';
 import { createContext, indexById, type ValidateOptions } from './context.ts';
 import { checkLanguages } from './languages.ts';
 import { checkMechanics } from './registry.ts';
@@ -39,6 +39,7 @@ export function validate(source: SourceData, options: ValidateOptions): Issue[] 
 	for (const army of source.armies) {
 		checkArmy(ctx, army, seenTileIds);
 	}
+	checkReleaseOrder(ctx, source.armies);
 	checkSkins(ctx, source.skins);
 	checkBoardSkins(ctx, source.boardSkins);
 

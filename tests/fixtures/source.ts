@@ -137,6 +137,7 @@ export function army(): Army {
 		name: text('Testowa'),
 		official: true,
 		origin: 'base_game',
+		release: { order: 0, place: 1 },
 		display: {
 			colors: { primary: '#112233', layout: 'solid' },
 			logo: { image: 'testowa/logo.svg' },

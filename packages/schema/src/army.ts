@@ -175,8 +175,22 @@ export const ArmyOrigin = z.enum(['base_game', 'expansion', 'mini_expansion']);
 export type ArmyOrigin = z.infer<typeof ArmyOrigin>;
 
 /**
+ * An army's place in Portal's official release order – lists of armies follow it. `order` is Portal's release
+ * number (the base game 0, then each expansion as it was published); `place` orders armies with the same number
+ * (the base game's box: Moloch 1, Posterunek 2, Hegemonia 3, Borgo 4; any other army 1).
+ */
+export const Release = z
+	.strictObject({
+		order: z.int().min(0),
+		place: z.int().min(1),
+	})
+	.meta({ id: 'Release' });
+export type Release = z.infer<typeof Release>;
+
+/**
  * Source and published army file. `display`, `deck` and `tiles` may be missing while an army is being
- * recorded; a release build requires them. Absent `rules` / `pools` = standard game / no army markers.
+ * recorded; a release build requires them (and `release` for an official army). Absent `rules` / `pools` =
+ * standard game / no army markers.
  */
 export const Army = z
 	.strictObject({
@@ -185,6 +199,8 @@ export const Army = z
 		official: z.boolean(),
 		// ? base game, expansion (a full army) or mini-expansion (minidodatek)
 		origin: ArmyOrigin,
+		// ? Portal's official release order (official armies; fan armies have none)
+		release: Release.optional(),
 		display: Display.optional(),
 		rules: z.array(ArmyRule).min(1).optional(),
 		pools: z.array(Pool).min(1).optional(),

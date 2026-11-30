@@ -2,6 +2,10 @@
 
 Data releases of the HexBattle Online data API (`dataset_version` in `/v1/index.json`). Dates are Europe/Warsaw dates.
 
+## 0.7.0 – 2026-11-30
+
+- Kolejność wydania armii (`release`: `order` – numer wydania Portal Games, `place` – miejsce przy tym samym numerze): cztery armie bazowe mają `order` 0 i miejsca Moloch 1, Posterunek 2, Hegemonia 3, Borgo 4; także w `index.json` (`@hexbattle/schema` 1.1.0)
+
 ## 0.6.0 – 2026-11-28
 
 - Skórki „Retro” mają własne znaczniki: Rana i Sieć (`front`) oraz krążek Inicjatywy (`blank`) dla wszystkich czterech armii – nowe pole skórki `markers` (`@hexbattle/schema` 1.0.0)

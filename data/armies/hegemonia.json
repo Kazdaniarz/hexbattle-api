@@ -5,6 +5,10 @@
 	},
 	"official": true,
 	"origin": "base_game",
+	"release": {
+		"order": 0,
+		"place": 3
+	},
 	"display": {
 		"colors": {
 			"primary": "#F1CD53",
