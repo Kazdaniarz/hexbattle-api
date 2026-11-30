@@ -2,7 +2,7 @@
 
 Data API of HexBattle Online: the armies, tiles, mechanics and markers of the board game Neuroshima Hex (edition 3.0, Portal Games) as versioned, validated JSON.
 
-> **Status: live.** The public API runs at `https://api.hexbattle.online/v1/` (data release 0.6.0: the four base armies with their skins – Rok Molocha, Klasyczna and Retro for each army, Alternatywna for each Sztab, the Retro skins with their own markers – links to the army manuals, and pictures of the Moduł link and core). You can also [run your own copy](#running-your-own-copy) – every example in this README works with both.
+> **Status: live.** The public API runs at `https://api.hexbattle.online/v1/` (data release 0.7.0: the four base armies in Portal's release order with their skins – Rok Molocha, Klasyczna and Retro for each army, Alternatywna for each Sztab, the Retro skins with their own markers – links to the army manuals, and pictures of the Moduł link and core). You can also [run your own copy](#running-your-own-copy) – every example in this README works with both.
 
 **Contents:** [Using the public API](#using-the-public-api) · [Running your own copy](#running-your-own-copy) · [What the API serves](#what-the-api-serves) · [Files and folders](#files-and-folders) · [Data structure](#data-structure) · [Images](#images) · [Descriptions](#descriptions) · [Using the API with curl](#using-the-api-with-curl) · [Versioning](#versioning) · [Development](#development) · [Security](#security) · [Licence](#licence)
 
@@ -154,13 +154,13 @@ The example below is the tile in the next section's first JSON example – the s
 
 ### `index.json` – release
 
-`meta` (`dataset_version` semver, `schema_version` – the `@hexbattle/schema` version it was built with, `languages` complete in this release, `generated_at` UTC, `build` `dev`/`release`), `armies` (id, name, official, origin, `href`, `completeness`), `files` (links to the other files) and `assets` (image naming, sizes and per-image `sha256`, `width`, `height`, available `webp` sizes). Shortened example (one army, two images):
+`meta` (`dataset_version` semver, `schema_version` – the `@hexbattle/schema` version it was built with, `languages` complete in this release, `generated_at` UTC, `build` `dev`/`release`), `armies` (id, name, official, origin, `release`, `href`, `completeness`), `files` (links to the other files) and `assets` (image naming, sizes and per-image `sha256`, `width`, `height`, available `webp` sizes). Shortened example (one army, two images):
 
 ```json
 {
 	"meta": {
 		"dataset_version": "0.2.0",
-		"schema_version": "1.0.0",
+		"schema_version": "1.1.0",
 		"languages": ["pl"],
 		"generated_at": "2026-11-13T14:03:04.864Z",
 		"build": "release"
@@ -171,6 +171,7 @@ The example below is the tile in the next section's first JSON example – the s
 			"name": { "pl": "Borgo" },
 			"official": true,
 			"origin": "base_game",
+			"release": { "order": 0, "place": 4 },
 			"href": "armies/borgo.json",
 			"completeness": {
 				"tiles_recorded": 14,
@@ -217,16 +218,17 @@ The example below is the tile in the next section's first JSON example – the s
 
 ### Army – `armies/<army_id>.json`
 
-| Field                    | Meaning                                                                                                                                                                                 |
-| ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `id`, `name`, `official` | army id, name, official Portal Games army or not                                                                                                                                        |
-| `origin`                 | `base_game`, `expansion` or `mini_expansion` (minidodatek)                                                                                                                              |
-| `display`                | `colors` (`primary`, `secondary`, `layout` `solid`/`diagonal_split`), `logo.image` (SVG), `back` (tile back), `hp_markers` (one per Sztab), `manual` (PDF links per language, optional) |
-| `rules`                  | army rules printed on no tile, as pointers to `army_rule` mechanics (absent = standard game)                                                                                            |
-| `pools`                  | army marker pools (absent = none)                                                                                                                                                       |
-| `deck`                   | `size` (35 or 36), optional `swap` rules                                                                                                                                                |
-| `tiles`                  | the tile types (see below)                                                                                                                                                              |
-| `derived`                | computed by the build: `mechanics_used`, `required_pools`, `board_roles`, `completeness`                                                                                                |
+| Field                    | Meaning                                                                                                                                                                                                                                                                                                            |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `id`, `name`, `official` | army id, name, official Portal Games army or not                                                                                                                                                                                                                                                                   |
+| `release`                | Portal's official release order – `order` (Portal's release number: the base game 0, then each expansion as published) and `place` (armies with the same number: the base box Moloch 1, Posterunek 2, Hegemonia 3, Borgo 4; any other army 1); lists of armies sort by `order`, then `place`; official armies only |
+| `origin`                 | `base_game`, `expansion` or `mini_expansion` (minidodatek)                                                                                                                                                                                                                                                         |
+| `display`                | `colors` (`primary`, `secondary`, `layout` `solid`/`diagonal_split`), `logo.image` (SVG), `back` (tile back), `hp_markers` (one per Sztab), `manual` (PDF links per language, optional)                                                                                                                            |
+| `rules`                  | army rules printed on no tile, as pointers to `army_rule` mechanics (absent = standard game)                                                                                                                                                                                                                       |
+| `pools`                  | army marker pools (absent = none)                                                                                                                                                                                                                                                                                  |
+| `deck`                   | `size` (35 or 36), optional `swap` rules                                                                                                                                                                                                                                                                           |
+| `tiles`                  | the tile types (see below)                                                                                                                                                                                                                                                                                         |
+| `derived`                | computed by the build: `mechanics_used`, `required_pools`, `board_roles`, `completeness`                                                                                                                                                                                                                           |
 
 Example (Moloch, its 23 tiles left out):
 
@@ -236,6 +238,7 @@ Example (Moloch, its 23 tiles left out):
 	"name": { "pl": "Moloch" },
 	"official": true,
 	"origin": "base_game",
+	"release": { "order": 0, "place": 1 },
 	"display": {
 		"colors": { "primary": "#8D2418", "secondary": "#4E0505", "layout": "solid" },
 		"logo": { "image": "moloch/logo.svg" },

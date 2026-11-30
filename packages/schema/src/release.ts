@@ -168,7 +168,7 @@ export const Index = z
 			build: z.enum(['dev', 'release']),
 		}),
 		armies: z.array(
-			Army.pick({ id: true, name: true, official: true, origin: true }).extend({
+			Army.pick({ id: true, name: true, official: true, origin: true, release: true }).extend({
 				href: z.string(),
 				completeness: Completeness,
 			}),

@@ -33,7 +33,9 @@ export function checkArmy(ctx: Context, { file, data: army }: DataFile<Army>, se
 	if (!army.official) {
 		ctx.report('W_NOT_OFFICIAL', file, 'official', `${army.id} is not an official army`);
 	}
-	const missing = (['display', 'deck', 'tiles'] as const).filter((key) => army[key] === undefined);
+	const missing = (['display', 'deck', 'tiles', ...(army.official ? (['release'] as const) : [])] as const).filter(
+		(key) => army[key] === undefined,
+	);
 	if (missing.length > 0) {
 		const code = release ? 'E_ARMY_INCOMPLETE' : 'W_ARMY_INCOMPLETE';
 		ctx.report(code, file, '', `${army.id} has no ${missing.join(', ')}`);
@@ -412,4 +414,23 @@ function checkContainer(
 
 function isCentreEffect(ctx: Context, feature: Feature): boolean {
 	return feature.at !== undefined && 'center' in feature.at && ctx.mechanics.get(feature.mechanic)?.kind === 'effect';
+}
+
+/** two armies never share one place in the release order */
+export function checkReleaseOrder(ctx: Context, armies: readonly DataFile<Army>[]): void {
+	const places = new Map<string, string>();
+	for (const { file, data: army } of armies) {
+		if (army.release === undefined) continue;
+		const key = `${String(army.release.order)}.${String(army.release.place)}`;
+		const other = places.get(key);
+		if (other !== undefined) {
+			ctx.report(
+				'E_RELEASE_DUP',
+				file,
+				'release',
+				`${army.id}: release order ${String(army.release.order)}, place ${String(army.release.place)} is also ${other}'s`,
+			);
+		}
+		places.set(key, army.id);
+	}
 }

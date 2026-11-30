@@ -255,6 +255,21 @@ const CASES: Case[] = [
 		change: (s) => delete armyOf(s).deck,
 	},
 	{
+		code: 'E_ARMY_INCOMPLETE',
+		name: 'an official army without its release order in a release',
+		options: { release: true },
+		change: (s) => delete armyOf(s).release,
+	},
+	{
+		code: 'E_RELEASE_DUP',
+		name: 'two armies with one place in the release order',
+		change: (s) =>
+			s.armies.push({
+				file: 'armies/druga.json',
+				data: { ...freshArmy(), id: 'druga', tiles: undefined, deck: undefined },
+			}),
+	},
+	{
 		code: 'E_MANUAL_LANG_DUP',
 		name: 'two Polish manuals',
 		change: (s) => {

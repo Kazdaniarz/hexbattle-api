@@ -76,6 +76,7 @@ export const ISSUE_CODES = {
 	E_SKIN_ART_ONLY: 'art-only flag without an image',
 	E_SKIN_IMAGE_PATH: 'skin image path does not follow the naming convention',
 	E_SKIN_ORDER: 'two skins of one army with the same release order',
+	E_RELEASE_DUP: 'two armies with the same place in the release order',
 	E_SKIN_OWN_HQ: 'own Sztab on a skin that does not cover every tile of its army',
 	E_SKIN_MECHANIC_IMAGE: 'skin mechanic picture replacing no default mechanic picture',
 	E_SKIN_NO_FRONT: 'a turn or badge spots on a skin tile without its own front image',

@@ -109,6 +109,7 @@ export function build(source: SourceData, options: BuildOptions): BuildResult {
 			name: army.name,
 			official: army.official,
 			origin: army.origin,
+			...(army.release === undefined ? {} : { release: army.release }),
 			href: `armies/${army.id}.json`,
 			completeness: completeness(army),
 		})),
