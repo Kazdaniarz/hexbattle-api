@@ -1,6 +1,5 @@
 /*
- * Cosmetic records kept apart from the armies: army skins (`skins/<skin_id>.json`) and board skins
- * (`board_skins/<id>.json`). Neither ever changes a game feature.
+ * Cosmetic records kept apart from the armies: army skins (`skins/<skin_id>.json`). A skin never changes a game feature.
  */
 import { z } from 'zod';
 import { ArmyScopedId, AssetRef, Id, Point, Slot, Text } from './common.ts';
@@ -84,17 +83,3 @@ export const Skin = z
 	})
 	.meta({ id: 'Skin' });
 export type Skin = z.infer<typeof Skin>;
-
-/* * Board skin */
-
-/** A table background, chosen by the lobby host; exactly one board skin is the default. */
-export const BoardSkin = z
-	.strictObject({
-		id: Id,
-		name: Text,
-		official: z.boolean(),
-		image: AssetRef,
-		default: z.literal(true).optional(),
-	})
-	.meta({ id: 'BoardSkin' });
-export type BoardSkin = z.infer<typeof BoardSkin>;

@@ -2,7 +2,7 @@
  * Test-only source data: a small vocabulary and a fake army that pass every check. NOT API data.
  * Each call returns a fresh copy that a test may change.
  */
-import type { Army, BoardSkin, Feature, MarkersFile, Mechanic, MechanicsFile, Skin, Tile } from '@hexbattle/schema';
+import type { Army, Feature, MarkersFile, Mechanic, MechanicsFile, Skin, Tile } from '@hexbattle/schema';
 import { type AssetManifest, collectAssetRefs } from '../../tools/lib/assets.ts';
 import type { SourceData } from '../../tools/lib/data-files.ts';
 
@@ -210,10 +210,6 @@ export function skin(): Skin {
 	};
 }
 
-export function boardSkin(): BoardSkin {
-	return { id: 'plansza', name: text('Plansza'), official: true, image: 'board_skins/plansza.png', default: true };
-}
-
 /* * Source */
 
 /** The whole clean source, as the loader would return it. */
@@ -223,7 +219,6 @@ export function source(): SourceData {
 		markers: { file: 'markers.json', data: markersFile() },
 		armies: [{ file: 'armies/testowa.json', data: army() }],
 		skins: [{ file: 'skins/testowa.wariant.json', data: skin() }],
-		boardSkins: [{ file: 'board_skins/plansza.json', data: boardSkin() }],
 		issues: [],
 	};
 }

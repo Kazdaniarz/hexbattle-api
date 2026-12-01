@@ -9,7 +9,7 @@ import { ArmyScopedId, Id, Side } from './common.ts';
 import { MarkerPlacement, MarkerType } from './markers.ts';
 import { Mechanic, MechanicKind, Placement } from './mechanics.ts';
 import { ReleaseArmy, ReleaseTile } from './release.ts';
-import { BoardSkin, Skin } from './skins.ts';
+import { Skin } from './skins.ts';
 
 /* * Parameter types */
 
@@ -129,14 +129,6 @@ export const SkinQuery = z.strictObject({
 });
 export type SkinQuery = z.infer<typeof SkinQuery>;
 
-/** `/v1/query/board_skins` parameters. */
-export const BoardSkinQuery = z.strictObject({
-	...lookup(Id),
-	default: z.stringbool().optional(),
-	...Paging,
-});
-export type BoardSkinQuery = z.infer<typeof BoardSkinQuery>;
-
 /* * Responses */
 
 function result<T extends z.ZodType>(item: T) {
@@ -171,9 +163,6 @@ export type MarkerQueryResult = z.infer<typeof MarkerQueryResult>;
 
 export const SkinQueryResult = result(Skin).meta({ id: 'SkinQueryResult' });
 export type SkinQueryResult = z.infer<typeof SkinQueryResult>;
-
-export const BoardSkinQueryResult = result(BoardSkin).meta({ id: 'BoardSkinQueryResult' });
-export type BoardSkinQueryResult = z.infer<typeof BoardSkinQueryResult>;
 
 /** Error body of every rejected request. */
 export const QueryError = z.strictObject({

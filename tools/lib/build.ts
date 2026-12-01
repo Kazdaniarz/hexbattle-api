@@ -1,7 +1,7 @@
 /*
  * The build: validated source data → every published file of /v1/ (path → JSON value). Writing is done by the caller.
  */
-import type { AssetsInfo, BoardSkinsIndex, Index, Lang, ReleaseArmy, Skin, SkinsIndex } from '@hexbattle/schema';
+import type { AssetsInfo, Index, Lang, ReleaseArmy, Skin, SkinsIndex } from '@hexbattle/schema';
 import { type AssetManifest, checkManifest, collectAssetRefs, WEBP, webpSizes } from './assets.ts';
 import { standardBoard } from './board.ts';
 import type { SourceData } from './data-files.ts';
@@ -81,21 +81,6 @@ export function build(source: SourceData, options: BuildOptions): BuildResult {
 		files.set(`skins/${skin.id}.json`, skin);
 	}
 
-	const boardSkins = [...source.boardSkins].sort((a, b) => a.data.id.localeCompare(b.data.id));
-	const defaultBoardSkin = boardSkins.find(({ data }) => data.default === true)?.data.id;
-	const boardSkinsIndex: BoardSkinsIndex = {
-		...(defaultBoardSkin && { default: defaultBoardSkin }),
-		board_skins: boardSkins.map(({ data }) => ({
-			id: data.id,
-			name: data.name,
-			official: data.official,
-			href: `board_skins/${data.id}.json`,
-		})),
-	};
-	for (const { data } of boardSkins) {
-		files.set(`board_skins/${data.id}.json`, data);
-	}
-
 	const index: Index = {
 		meta: {
 			dataset_version: options.datasetVersion,
@@ -118,7 +103,6 @@ export function build(source: SourceData, options: BuildOptions): BuildResult {
 			markers: 'markers.json',
 			boards: 'boards.json',
 			skins: 'skins/index.json',
-			board_skins: 'board_skins/index.json',
 			schemas: 'schema/',
 		},
 		assets: assetsInfo(options.manifest),
@@ -129,7 +113,6 @@ export function build(source: SourceData, options: BuildOptions): BuildResult {
 	files.set('markers.json', source.markers.data);
 	files.set('boards.json', { boards: [standardBoard()] });
 	files.set('skins/index.json', skinsIndex);
-	files.set('board_skins/index.json', boardSkinsIndex);
 	for (const [kind, schema] of Object.entries(RELEASE_SCHEMAS)) {
 		files.set(`schema/${kind}.schema.json`, toJsonSchema(schema));
 	}
@@ -158,8 +141,6 @@ function assetsInfo(manifest: AssetManifest): AssetsInfo {
 
 /** A language is complete when every player-facing text in every published source file has it. */
 function completeLanguages(source: SourceData): Lang[] {
-	const data = [source.mechanics, source.markers, ...source.armies, ...source.skins, ...source.boardSkins].map(
-		(file) => file?.data,
-	);
+	const data = [source.mechanics, source.markers, ...source.armies, ...source.skins].map((file) => file?.data);
 	return LANGS.filter((lang) => countMissing(data, lang) === 0);
 }

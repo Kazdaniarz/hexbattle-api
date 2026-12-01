@@ -57,7 +57,6 @@ function realRecord(schema: string, example: Record<string, unknown>): unknown {
 			(readData(`armies/${army}.json`) as { tiles: { id: string }[] }).tiles.find((t) => t.id === id),
 		Mechanic: () => listOf('mechanics.json', 'mechanics').find((m) => m.id === id),
 		MarkerType: () => listOf('markers.json', 'markers').find((m) => m.id === id),
-		BoardSkin: () => readData(`board_skins/${id}.json`),
 	};
 	const record = records[schema]?.() as Record<string, unknown> | undefined;
 	if (record === undefined) return undefined;
@@ -66,7 +65,7 @@ function realRecord(schema: string, example: Record<string, unknown>): unknown {
 }
 
 const RECORD_EXAMPLES = EXAMPLES.filter(({ schema }) =>
-	['ReleaseArmy', 'ReleaseTile', 'Mechanic', 'MarkerType', 'BoardSkin'].includes(schema),
+	['ReleaseArmy', 'ReleaseTile', 'Mechanic', 'MarkerType'].includes(schema),
 );
 
 describe('README examples match the data', () => {
@@ -93,7 +92,6 @@ const ROUTES: Record<string, z.ZodType> = {
 	mechanics: schemas.MechanicQuery,
 	markers: schemas.MarkerQuery,
 	skins: schemas.SkinQuery,
-	board_skins: schemas.BoardSkinQuery,
 };
 
 /** The deliberate error example. */

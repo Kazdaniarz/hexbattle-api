@@ -128,7 +128,7 @@ describe('copyFetchedImages', () => {
 		const fetched = path.join(root, 'out-1');
 		const outDir = path.join(root, 'dist-assets');
 		expect(await copyFetchedImages(manifest, fetched, outDir)).toEqual([]);
-		expect(await readdir(path.join(outDir, 'board_skins'))).toContain('plansza@891.webp');
+		expect(await readdir(path.join(outDir, 'testowa'))).toContain('back@512.webp');
 		await rm(path.join(fetched, 'markers'), { recursive: true });
 		expect(await copyFetchedImages(manifest, fetched, path.join(root, 'dist-assets-2'))).toEqual(
 			publishedImages('markers/wound.png', { sha256: '', width: 891, height: 771 }).map((image) => image.path),

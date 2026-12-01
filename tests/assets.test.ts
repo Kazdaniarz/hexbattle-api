@@ -35,7 +35,6 @@ describe('checkManifest', () => {
 				'markers/wound.png',
 				'skins/testowa/wariant/sztab_front.png',
 				'skins/testowa/wariant/back.png',
-				'board_skins/plansza.png',
 			]),
 		);
 	});
@@ -58,10 +57,9 @@ describe('checkManifest', () => {
 /* * WebP sizes */
 
 describe('webpSizes', () => {
-	it('never enlarges and uses the board sizes for board skins', () => {
+	it('never enlarges', () => {
 		expect(webpSizes('testowa/a_front.png', { width: 891, height: 771 })).toEqual([512, 256, 128]);
 		expect(webpSizes('markers/wound.png', { width: 430, height: 430 })).toEqual([256, 128]);
-		expect(webpSizes('board_skins/plansza.png', { width: 5032, height: 3328 })).toEqual([4096, 2048, 1024]);
 		expect(webpSizes('testowa/logo.svg', {})).toEqual([]);
 	});
 	it('gives a master smaller than every size one variant at its own size', () => {

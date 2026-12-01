@@ -1,7 +1,7 @@
 /*
- * Checks of army skins and board skins.
+ * Checks of army skins.
  */
-import type { Army, BoardSkin, Skin, SkinTile, Slot, Tile } from '@hexbattle/schema';
+import type { Army, Skin, SkinTile, Slot, Tile } from '@hexbattle/schema';
 import type { DataFile } from '../data-files.ts';
 import { insideHex, SLOT_RING } from './army.ts';
 import type { Context } from './context.ts';
@@ -204,31 +204,4 @@ function checkSkinLayout(ctx: Context, file: string, path: string, tile: Tile, i
 			ctx.report('E_SLOT_OVERLAP', file, path, `${tile.id}: badges on ${slot} and ${next} overlap in this skin`);
 		}
 	});
-}
-
-/* * Board skins */
-
-export function checkBoardSkins(ctx: Context, boardSkins: readonly DataFile<BoardSkin>[]): void {
-	const seen = new Set<string>();
-	for (const { file, data: boardSkin } of boardSkins) {
-		if (seen.has(boardSkin.id)) {
-			ctx.report('E_BOARD_SKIN_DUP', file, 'id', `board skin "${boardSkin.id}" is defined twice`);
-		}
-		seen.add(boardSkin.id);
-		if (file !== `board_skins/${boardSkin.id}.json`) {
-			ctx.report('E_FILE_NAME', file, 'id', `board skin id "${boardSkin.id}" must match its file name`);
-		}
-		const image = `board_skins/${boardSkin.id}.png`;
-		if (boardSkin.image !== image) {
-			ctx.report('E_IMAGE_PATH', file, 'image', `expected "${image}", got "${boardSkin.image}"`);
-		}
-	}
-	const defaults = boardSkins.filter(({ data }) => data.default === true);
-	if (defaults.length > 1 || (defaults.length === 0 && (boardSkins.length > 0 || ctx.options.release))) {
-		const message =
-			boardSkins.length === 0
-				? 'a release needs at least one board skin'
-				: `${String(defaults.length)} default board skins (need exactly 1)`;
-		ctx.report('E_BOARD_SKIN_DEFAULT', 'board_skins/', '', message);
-	}
 }

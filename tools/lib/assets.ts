@@ -33,7 +33,7 @@ export type AssetManifest = z.infer<typeof AssetManifest>;
 export const WEBP = {
 	quality: 88,
 	sizes: [512, 256, 128],
-	sizesByPrefix: { 'board_skins/': [4096, 2048, 1024] } as Record<string, number[]>,
+	sizesByPrefix: {} as Record<string, number[]>,
 	name: '{path without .png}@{size}.webp',
 } as const;
 
@@ -107,9 +107,6 @@ export function collectAssetRefs(source: SourceData): Map<string, string> {
 			add(file, images.front);
 			add(file, images.blank);
 		});
-	}
-	for (const { file, data } of source.boardSkins) {
-		add(file, data.image);
 	}
 	return refs;
 }

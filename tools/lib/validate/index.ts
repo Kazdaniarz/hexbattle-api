@@ -8,7 +8,7 @@ import { checkArmy, checkReleaseOrder } from './army.ts';
 import { createContext, indexById, type ValidateOptions } from './context.ts';
 import { checkLanguages } from './languages.ts';
 import { checkMechanics } from './registry.ts';
-import { checkBoardSkins, checkSkins } from './skins.ts';
+import { checkSkins } from './skins.ts';
 
 export type { ValidateOptions } from './context.ts';
 
@@ -41,9 +41,8 @@ export function validate(source: SourceData, options: ValidateOptions): Issue[] 
 	}
 	checkReleaseOrder(ctx, source.armies);
 	checkSkins(ctx, source.skins);
-	checkBoardSkins(ctx, source.boardSkins);
 
-	const files = [source.mechanics, source.markers, ...source.armies, ...source.skins, ...source.boardSkins];
+	const files = [source.mechanics, source.markers, ...source.armies, ...source.skins];
 	for (const dataFile of files) {
 		if (dataFile) {
 			checkLanguages(ctx, dataFile.file, dataFile.data, OPTIONAL_LANGS);

@@ -4,11 +4,8 @@
 import {
 	Army,
 	ArmyQueryResult,
-	BoardSkinQueryResult,
 	MarkerQueryResult,
 	SkinQueryResult,
-	BoardSkin,
-	BoardSkinsIndex,
 	BoardsFile,
 	Index,
 	MarkersFile,
@@ -29,7 +26,6 @@ export const FILE_SCHEMAS = {
 	mechanics: MechanicsFile,
 	markers: MarkersFile,
 	skin: Skin,
-	board_skin: BoardSkin,
 } as const;
 
 /** Published files and query responses under /v1/, keyed by the generated schema's file name (served in /v1/schema/). */
@@ -41,14 +37,11 @@ export const RELEASE_SCHEMAS = {
 	boards: BoardsFile,
 	skin: Skin,
 	skins_index: SkinsIndex,
-	board_skin: BoardSkin,
-	board_skins_index: BoardSkinsIndex,
 	query_tiles: TileQueryResult,
 	query_armies: ArmyQueryResult,
 	query_mechanics: MechanicQueryResult,
 	query_markers: MarkerQueryResult,
 	query_skins: SkinQueryResult,
-	query_board_skins: BoardSkinQueryResult,
 } as const;
 
 export type FileKind = keyof typeof FILE_SCHEMAS;

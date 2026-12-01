@@ -356,11 +356,6 @@ const CASES: Case[] = [
 			tileOf(s, 'odepchniecie').faces.forEach((face) => (face.image = 'testowa/push.png'));
 		},
 	},
-	{
-		code: 'E_IMAGE_PATH',
-		name: 'board skin image name',
-		change: (s) => s.boardSkins[0] && (s.boardSkins[0].data.image = 'board_skins/x.png'),
-	},
 	// ? features
 	{
 		code: 'E_MECH_UNKNOWN',
@@ -502,11 +497,6 @@ const CASES: Case[] = [
 	// ? skins
 	{ code: 'E_SKIN_DUP', name: 'skin twice', change: (s) => s.skins[0] && s.skins.push(s.skins[0]) },
 	{ code: 'E_FILE_NAME', name: 'skin file name', change: (s) => s.skins[0] && (s.skins[0].file = 'skins/inny.json') },
-	{
-		code: 'E_FILE_NAME',
-		name: 'board skin file name',
-		change: (s) => s.boardSkins[0] && (s.boardSkins[0].file = 'board_skins/inna.json'),
-	},
 	{
 		code: 'E_SKIN_PREFIX',
 		name: 'foreign prefix',
@@ -658,32 +648,6 @@ const CASES: Case[] = [
 					badges: [{ feature: 1, slot: 'e1' }],
 				},
 			}),
-	},
-	{
-		code: 'E_BOARD_SKIN_DUP',
-		name: 'board skin twice',
-		change: (s) =>
-			s.boardSkins.push({
-				file: 'board_skins/plansza.json',
-				data: {
-					...s.boardSkins[0]?.data,
-					id: 'plansza',
-					name: text('P'),
-					official: true,
-					image: 'board_skins/plansza.png',
-				},
-			}),
-	},
-	{
-		code: 'E_BOARD_SKIN_DEFAULT',
-		name: 'no default',
-		change: (s) => s.boardSkins[0] && delete s.boardSkins[0].data.default,
-	},
-	{
-		code: 'E_BOARD_SKIN_DEFAULT',
-		name: 'no board skin in a release',
-		options: { release: true },
-		change: (s) => (s.boardSkins = []),
 	},
 	// ? languages
 	{ code: 'W_LANG_MISSING', name: 'Polish only', change: (s) => (armyOf(s).name = { pl: 'Testowa' }) },

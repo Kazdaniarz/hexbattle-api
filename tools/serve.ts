@@ -70,7 +70,6 @@ server.listen(port, host, () => {
 			`${String(catalogue.mechanics.length)} mechanics`,
 			`${String(catalogue.markers.length)} markers`,
 			`${String(catalogue.skins.length)} skins`,
-			`${String(catalogue.boardSkins.length)} board skins`,
 		];
 		console.log(`✔ query service: ${counts.join(', ')}`);
 	}
