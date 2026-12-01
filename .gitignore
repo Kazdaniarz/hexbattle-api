@@ -30,3 +30,10 @@ test-results/
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# Packed files and deploy artefacts (npm pack, image and site archives), keys – never committed
+*.tgz
+*.tar
+*.pem
+*.key
+secrets/
