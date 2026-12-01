@@ -80,7 +80,7 @@ export const TileQuery = z
 		...Paging,
 	})
 	.refine((query) => query.mechanic !== undefined || (query.min_strength === undefined && query.side === undefined), {
-		message: 'min_strength and side need mechanic',
+		error: 'min_strength and side need mechanic',
 		path: ['mechanic'],
 	});
 export type TileQuery = z.infer<typeof TileQuery>;
