@@ -42,7 +42,7 @@ export const SkinMarker = z
 		blank: AssetRef.optional(),
 	})
 	.refine((marker) => marker.front !== undefined || marker.blank !== undefined, {
-		message: 'a skin marker needs a front or a blank image',
+		error: 'a skin marker needs a front or a blank image',
 	});
 export type SkinMarker = z.infer<typeof SkinMarker>;
 
