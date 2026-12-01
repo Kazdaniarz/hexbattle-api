@@ -110,10 +110,10 @@ v1/
 ```
 packages/schema/         @hexbattle/schema – Zod 4 schemas and TypeScript types of every file and query (the single
                          schema source), description templates (renderDescription); published to npm
-data/                    source data: mechanics.json, markers.json, armies/, skins/, board_skins/
+data/                    source data: mechanics.json, markers.json, armies/, skins/, board_skins/ (data/README.md)
 assets.manifest.json     every image the data uses: published name → private master file, SHA-256, size
 tools/                   build, validation, image step, query service and server, manifest and editor-schema tools,
-                         the data branch check
+                         the data branch check (tools/README.md)
 tests/                   tests and test-only fixtures (never API data)
 docs/images/             diagrams used in this README (tile geometry)
 ```

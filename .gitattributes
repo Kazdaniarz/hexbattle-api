@@ -10,3 +10,13 @@
 *.woff2 binary
 *.pdf binary
 *.zip binary
+*.ico binary
+*.ttf binary
+*.otf binary
+*.m4a binary
+*.webm binary
+*.mp3 binary
+*.ogg binary
+*.wav binary
+*.tgz binary
+*.tar binary
