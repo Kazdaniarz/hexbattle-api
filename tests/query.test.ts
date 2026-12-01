@@ -8,7 +8,6 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import {
 	ArmyQuery,
-	BoardSkinQuery,
 	MarkerQuery,
 	MechanicQuery,
 	MechanicQueryResult,
@@ -16,7 +15,6 @@ import {
 	SkinQuery,
 	TileQuery,
 	TileQueryResult,
-	type BoardSkin,
 	type MarkersFile,
 	type MechanicsFile,
 	type ReleaseArmy,
@@ -31,7 +29,6 @@ import {
 	loadCatalogue,
 	parseQuery,
 	queryArmies,
-	queryBoardSkins,
 	queryMarkers,
 	queryMechanics,
 	querySkins,
@@ -54,7 +51,6 @@ const catalogue: Catalogue = {
 	mechanics: (files.get('mechanics.json') as MechanicsFile).mechanics,
 	markers: (files.get('markers.json') as MarkersFile).markers,
 	skins: [files.get('skins/testowa.wariant.json') as Skin],
-	boardSkins: [files.get('board_skins/plansza.json') as BoardSkin],
 };
 
 /** Ids of the results of one query, from its URL parameters. */
@@ -164,7 +160,7 @@ describe('queryArmies', () => {
 	});
 });
 
-describe('queryMarkers, querySkins, queryBoardSkins', () => {
+describe('queryMarkers, querySkins', () => {
 	it.each([
 		['id=wound', ['wound']],
 		['name=RANA', ['wound']],
@@ -178,13 +174,6 @@ describe('queryMarkers, querySkins, queryBoardSkins', () => {
 		['id=testowa.wariant&name=wariant', ['testowa.wariant']],
 	])('skins %s', (params, expected) => {
 		expect(ids(SkinQuery, querySkins, params)).toEqual(expected);
-	});
-	it.each([
-		['default=true', ['plansza']],
-		['default=false', []],
-		['name=plansza&exact=true', ['plansza']],
-	])('board skins %s', (params, expected) => {
-		expect(ids(BoardSkinQuery, queryBoardSkins, params)).toEqual(expected);
 	});
 });
 
@@ -288,7 +277,6 @@ describe('/v1/query/ routes', () => {
 		['armies?id=testowa', 'testowa'],
 		['markers?id=wound', 'wound'],
 		['skins?army=testowa', 'testowa.wariant'],
-		['board_skins?default=true', 'plansza'],
 		['tiles?id=testowa.sztab', 'testowa.sztab'],
 	])('answers %s', async (query, id) => {
 		const body = (await (await fetch(`${base}/v1/query/${query}`)).json()) as { results: { id: string }[] };
@@ -305,6 +293,7 @@ describe('/v1/query/ routes', () => {
 	});
 	it('answers 404 for an unknown query and 405 for writes', async () => {
 		expect((await fetch(`${base}/v1/query/boards`)).status).toBe(404);
+		expect((await fetch(`${base}/v1/query/board_skins`)).status).toBe(404);
 		expect((await fetch(`${base}/v1/query/tiles`, { method: 'POST' })).status).toBe(405);
 	});
 	it('answers 503 when no built data is loaded', async () => {

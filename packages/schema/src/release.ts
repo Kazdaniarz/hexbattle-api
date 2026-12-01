@@ -4,7 +4,6 @@
 import { z } from 'zod';
 import { Army, Tile } from './army.ts';
 import { HexIndex, Id, Lang, Text } from './common.ts';
-import { BoardSkin } from './skins.ts';
 
 /* * Derived values */
 
@@ -116,15 +115,6 @@ export const SkinsIndex = z
 	.meta({ id: 'SkinsIndex' });
 export type SkinsIndex = z.infer<typeof SkinsIndex>;
 
-/** `board_skins/index.json`: every board skin and the default one. */
-export const BoardSkinsIndex = z
-	.strictObject({
-		default: Id.optional(),
-		board_skins: z.array(BoardSkin.pick({ id: true, name: true, official: true }).extend({ href: z.string() })),
-	})
-	.meta({ id: 'BoardSkinsIndex' });
-export type BoardSkinsIndex = z.infer<typeof BoardSkinsIndex>;
-
 /**
  * Published images under `base`: an image named `….png` in the data is served only as WebP variants named
  * `<path without .png>@<size>.webp` (size = longest side, never larger than the original); SVGs are served as they are.
@@ -178,7 +168,8 @@ export const Index = z
 			markers: z.string(),
 			boards: z.string(),
 			skins: z.string(),
-			board_skins: z.string(),
+			// ? only in data releases before 0.8.0 (board skins are game-app content now); never read
+			board_skins: z.string().optional(),
 			schemas: z.string(),
 		}),
 		assets: AssetsInfo,

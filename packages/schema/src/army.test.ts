@@ -3,7 +3,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { Army, Feature, Tile } from './army.ts';
-import { BoardSkin, Skin } from './skins.ts';
+import { Skin } from './skins.ts';
 
 /* * Fixtures */
 const warrior = {
@@ -142,7 +142,7 @@ describe('Army', () => {
 });
 
 /* * Skins */
-describe('Skin and BoardSkin', () => {
+describe('Skin', () => {
 	it('accepts a one-tile Sztab skin', () => {
 		const skin = {
 			id: 'borgo.przykladowy',
@@ -187,16 +187,5 @@ describe('Skin and BoardSkin', () => {
 		expect(
 			Skin.safeParse({ ...skin, mechanic_images: { melee: 'skins/moloch/retro/mechanics/melee.png' } }).success,
 		).toBe(false);
-	});
-	it('accepts a default board skin, never default: false', () => {
-		const board = {
-			id: 'zniszczone_miasto2013',
-			name: { pl: 'Zniszczone miasto (2013)' },
-			official: true,
-			image: 'board_skins/zniszczone_miasto2013.png',
-			default: true,
-		};
-		expect(BoardSkin.safeParse(board).success).toBe(true);
-		expect(BoardSkin.safeParse({ ...board, default: false }).success).toBe(false);
 	});
 });

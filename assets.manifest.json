@@ -1,12 +1,5 @@
 {
 	"assets": {
-		"board_skins/zniszczone_miasto2013.png": {
-			"source": "core/boards/zniszczone-miasto2013.png",
-			"sha256": "de6e90f03e0facc015c2ead159532c4bac3d4eb7518a077ea7e4938af30e9fd8",
-			"bytes": 19348694,
-			"width": 5032,
-			"height": 3328
-		},
 		"borgo/back.png": {
 			"sha256": "be28bcfecae49a18302c0c1d6586197f7a16abe3198bca6622b5a371d4ba79e7",
 			"bytes": 629935,

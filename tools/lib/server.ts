@@ -6,14 +6,13 @@ import { createHash } from 'node:crypto';
 import { readFile, stat } from 'node:fs/promises';
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http';
 import path from 'node:path';
-import { ArmyQuery, BoardSkinQuery, MarkerQuery, MechanicQuery, SkinQuery, TileQuery } from '@hexbattle/schema';
+import { ArmyQuery, MarkerQuery, MechanicQuery, SkinQuery, TileQuery } from '@hexbattle/schema';
 import type { z } from 'zod';
 import { cacheControl, COMMON_HEADERS, contentType, VERSIONED_CACHE } from './http-headers.ts';
 import {
 	type Catalogue,
 	parseQuery,
 	queryArmies,
-	queryBoardSkins,
 	queryMarkers,
 	queryMechanics,
 	querySkins,
@@ -30,7 +29,6 @@ const QUERIES: Record<string, { schema: z.ZodType; run: (catalogue: Catalogue, q
 	'/v1/query/mechanics': { schema: MechanicQuery, run: queryMechanics },
 	'/v1/query/markers': { schema: MarkerQuery, run: queryMarkers },
 	'/v1/query/skins': { schema: SkinQuery, run: querySkins },
-	'/v1/query/board_skins': { schema: BoardSkinQuery, run: queryBoardSkins },
 };
 
 /* * Server */

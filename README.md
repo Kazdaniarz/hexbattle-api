@@ -2,7 +2,7 @@
 
 Data API of HexBattle Online: the armies, tiles, mechanics and markers of the board game Neuroshima Hex (edition 3.0, Portal Games) as versioned, validated JSON.
 
-> **Status: live.** The public API runs at `https://api.hexbattle.online/v1/` (data release 0.7.0: the four base armies in Portal's release order with their skins – Rok Molocha, Klasyczna and Retro for each army, Alternatywna for each Sztab, the Retro skins with their own markers – links to the army manuals, and pictures of the Moduł link and core). You can also [run your own copy](#running-your-own-copy) – every example in this README works with both.
+> **Status: live.** The public API runs at `https://api.hexbattle.online/v1/` (data release 0.8.0: the four base armies in Portal's release order with their skins – Rok Molocha, Klasyczna and Retro for each army, Alternatywna for each Sztab, the Retro skins with their own markers – links to the army manuals, and pictures of the Moduł link and core; table backgrounds are no longer served – they are the game app's own content). You can also [run your own copy](#running-your-own-copy) – every example in this README works with both.
 
 **Contents:** [Using the public API](#using-the-public-api) · [Running your own copy](#running-your-own-copy) · [What the API serves](#what-the-api-serves) · [Files and folders](#files-and-folders) · [Data structure](#data-structure) · [Images](#images) · [Descriptions](#descriptions) · [Using the API with curl](#using-the-api-with-curl) · [Versioning](#versioning) · [Development](#development) · [Security](#security) · [Licence](#licence)
 
@@ -62,18 +62,17 @@ There are two ways in:
 - **Static files** – each file holds one kind of object (an army with its tiles, all mechanics, …). Best for apps that load everything once.
 - **Query service** – `/v1/query/…` filters on the server and returns only what matches (by id, name, army, mechanic, HP…). Best for looking things up.
 
-| Path                                                      | Content                                                                                                            |
-| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| `/v1/index.json` (also `/v1/`)                            | release metadata, the army list with completeness, links to every file, the image list                             |
-| `/v1/armies/<army_id>.json`                               | one army: display data, deck, tiles with features and derived values                                               |
-| `/v1/mechanics.json`                                      | every mechanic (attacks, defences, abilities, effects, army rules…) with parameters and player-facing description  |
-| `/v1/markers.json`                                        | marker types (Rana, Sieć, Inicjatywa, Znacznik Sztabu)                                                             |
-| `/v1/boards.json`                                         | board layouts: hexes, zones, ring order, HP track                                                                  |
-| `/v1/skins/index.json`, `/v1/skins/<skin_id>.json`        | army skins (replacement tile images)                                                                               |
-| `/v1/board_skins/index.json`, `/v1/board_skins/<id>.json` | table backgrounds and the default one                                                                              |
-| `/v1/schema/<name>.schema.json`                           | JSON Schema (draft 2020-12) of every file and every query response                                                 |
-| `/v1/query/<route>?…`                                     | server-side filtering: `tiles`, `armies`, `mechanics`, `markers`, `skins`, `board_skins` (see [queries](#queries)) |
-| `/v1/assets/…`                                            | images: WebP variants and SVG logos (see [Images](#images))                                                        |
+| Path                                               | Content                                                                                                           |
+| -------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `/v1/index.json` (also `/v1/`)                     | release metadata, the army list with completeness, links to every file, the image list                            |
+| `/v1/armies/<army_id>.json`                        | one army: display data, deck, tiles with features and derived values                                              |
+| `/v1/mechanics.json`                               | every mechanic (attacks, defences, abilities, effects, army rules…) with parameters and player-facing description |
+| `/v1/markers.json`                                 | marker types (Rana, Sieć, Inicjatywa, Znacznik Sztabu)                                                            |
+| `/v1/boards.json`                                  | board layouts: hexes, zones, ring order, HP track                                                                 |
+| `/v1/skins/index.json`, `/v1/skins/<skin_id>.json` | army skins (replacement tile images)                                                                              |
+| `/v1/schema/<name>.schema.json`                    | JSON Schema (draft 2020-12) of every file and every query response                                                |
+| `/v1/query/<route>?…`                              | server-side filtering: `tiles`, `armies`, `mechanics`, `markers`, `skins` (see [queries](#queries))               |
+| `/v1/assets/…`                                     | images: WebP variants and SVG logos (see [Images](#images))                                                       |
 
 ## Files and folders
 
@@ -89,20 +88,16 @@ v1/
     borgo.json  hegemonia.json  moloch.json  posterunek.json
   skins/
     index.json                    all army skins
-  board_skins/
-    index.json                    all board skins + the default
-    zniszczone_miasto2013.json
   schema/
     index.schema.json  army.schema.json  mechanics.schema.json  markers.schema.json  boards.schema.json
-    skin.schema.json  skins_index.schema.json  board_skin.schema.json  board_skins_index.schema.json
+    skin.schema.json  skins_index.schema.json
     query_tiles.schema.json  query_armies.schema.json  query_mechanics.schema.json
-    query_markers.schema.json  query_skins.schema.json  query_board_skins.schema.json
+    query_markers.schema.json  query_skins.schema.json
   assets/
     moloch/klaun_front@512.webp   …@256.webp  …@128.webp   (one folder per army)
     moloch/logo.svg
     markers/rana@256.webp  …
-    board_skins/zniszczone_miasto2013@4096.webp  …@2048.webp  …@1024.webp
-  query/                          not files – the query service (tiles, armies, mechanics, markers, skins, board_skins)
+  query/                          not files – the query service (tiles, armies, mechanics, markers, skins)
 ```
 
 ### Repository
@@ -110,7 +105,7 @@ v1/
 ```
 packages/schema/         @hexbattle/schema – Zod 4 schemas and TypeScript types of every file and query (the single
                          schema source), description templates (renderDescription); published to npm
-data/                    source data: mechanics.json, markers.json, armies/, skins/, board_skins/ (data/README.md)
+data/                    source data: mechanics.json, markers.json, armies/, skins/ (data/README.md)
 assets.manifest.json     every image the data uses: published name → private master file, SHA-256, size
 tools/                   build, validation, image step, query service and server, manifest and editor-schema tools,
                          the data branch check (tools/README.md)
@@ -128,7 +123,7 @@ Every object is strict: fields not listed here never appear. Field names are sna
 
 | Type           | Form                                                                                                                                               | Example                                     |
 | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
-| id             | lowercase ASCII, `_` between words, Polish letters transliterated                                                                                  | `moloch`, `melee`, `zniszczone_miasto2013`  |
+| id             | lowercase ASCII, `_` between words, Polish letters transliterated                                                                                  | `moloch`, `melee`, `oficer_i`               |
 | army-scoped id | `<army_id>.<slug>` – tiles and skins                                                                                                               | `moloch.opancerzony_lowca`                  |
 | text           | `{ "pl": "…", "en": "…" }` – Polish always, English optional (not added yet)                                                                       | `{ "pl": "Opancerzony Łowca" }`             |
 | image name     | path below `/v1/assets/`; `.png` names are served as WebP (see [Images](#images))                                                                  | `moloch/klaun_front.png`, `moloch/logo.svg` |
@@ -154,13 +149,13 @@ The example below is the tile in the next section's first JSON example – the s
 
 ### `index.json` – release
 
-`meta` (`dataset_version` semver, `schema_version` – the `@hexbattle/schema` version it was built with, `languages` complete in this release, `generated_at` UTC, `build` `dev`/`release`), `armies` (id, name, official, origin, `release`, `href`, `completeness`), `files` (links to the other files) and `assets` (image naming, sizes and per-image `sha256`, `width`, `height`, available `webp` sizes). Shortened example (one army, two images):
+`meta` (`dataset_version` semver, `schema_version` – the `@hexbattle/schema` version it was built with, `languages` complete in this release, `generated_at` UTC, `build` `dev`/`release`), `armies` (id, name, official, origin, `release`, `href`, `completeness`), `files` (links to the other files; releases before 0.8.0 also had `board_skins`) and `assets` (image naming, sizes and per-image `sha256`, `width`, `height`, available `webp` sizes). Shortened example (one army, two images):
 
 ```json
 {
 	"meta": {
-		"dataset_version": "0.2.0",
-		"schema_version": "1.1.0",
+		"dataset_version": "0.8.0",
+		"schema_version": "2.0.0",
 		"languages": ["pl"],
 		"generated_at": "2026-11-13T14:03:04.864Z",
 		"build": "release"
@@ -187,7 +182,6 @@ The example below is the tile in the next section's first JSON example – the s
 		"markers": "markers.json",
 		"boards": "boards.json",
 		"skins": "skins/index.json",
-		"board_skins": "board_skins/index.json",
 		"schemas": "schema/"
 	},
 	"assets": {
@@ -195,7 +189,7 @@ The example below is the tile in the next section's first JSON example – the s
 		"webp": {
 			"quality": 88,
 			"sizes": [512, 256, 128],
-			"sizes_by_prefix": { "board_skins/": [4096, 2048, 1024] },
+			"sizes_by_prefix": {},
 			"name": "{path without .png}@{size}.webp"
 		},
 		"files": {
@@ -417,7 +411,7 @@ Example (Modyfikator):
 
 ### Board – `boards.json`
 
-`boards` lists layouts; there are no images – the app draws hexes and trackers over a board skin. A board: `orientation` (`flat_top`), `coordinates` (`axial`, hex id `"q,r"`), `directions` (axial step per edge), `hexes` (`zone` `play`, `outer_side` or `outer_corner`), `zone_roles`, `virtual_links` (side hexes linked across a corner), `water_ring` (side hexes clockwise), `hp_track`. The standard board has 19 play hexes and an outer ring of 18. Shortened example (4 of 37 hexes):
+`boards` lists layouts; there are no images – the app draws hexes and trackers over a table background of its own. A board: `orientation` (`flat_top`), `coordinates` (`axial`, hex id `"q,r"`), `directions` (axial step per edge), `hexes` (`zone` `play`, `outer_side` or `outer_corner`), `zone_roles`, `virtual_links` (side hexes linked across a corner), `water_ring` (side hexes clockwise), `hp_track`. The standard board has 19 play hexes and an outer ring of 18. Shortened example (4 of 37 hexes):
 
 ```jsonc
 {
@@ -531,22 +525,6 @@ A Sztab skin – the art without icons on one side, the default Sztab on the oth
 
 <!-- schema: Skin -->
 
-### Board skin – `board_skins/<id>.json`
-
-A table background: `id`, `name`, `official`, `image`, `default` (exactly one board skin is the default). `board_skins/index.json` lists them with `href` and names the `default`.
-
-```json
-{
-	"id": "zniszczone_miasto2013",
-	"name": { "pl": "Zniszczone miasto (2013)" },
-	"official": true,
-	"image": "board_skins/zniszczone_miasto2013.png",
-	"default": true
-}
-```
-
-<!-- schema: BoardSkin -->
-
 ### Query response and errors
 
 Every query answers `query` (the parameters as understood, defaults filled in), `total` (matches before paging) and `results`. Tile results also carry their `army`:
@@ -599,7 +577,7 @@ Errors have a status code and a JSON body; `400` also says which parameter is wr
 
 ## Images
 
-An image named `moloch/klaun_front.png` in the data is served only as WebP variants: `/v1/assets/moloch/klaun_front@512.webp` (also `@256`, `@128`; board skins `@4096`, `@2048`, `@1024`; never larger than the original, so a small image may have fewer sizes). `index.json → assets.files` lists the sizes of every image and its SHA-256, which changes when an image is replaced. SVG logos are served as they are (`/v1/assets/moloch/logo.svg`). Tile images are 891 × 771 at full size, flat-top, edge 0 up.
+An image named `moloch/klaun_front.png` in the data is served only as WebP variants: `/v1/assets/moloch/klaun_front@512.webp` (also `@256`, `@128`; never larger than the original, so a small image may have fewer sizes). `index.json → assets.files` lists the sizes of every image and its SHA-256, which changes when an image is replaced. SVG logos are served as they are (`/v1/assets/moloch/logo.svg`). Tile images are 891 × 771 at full size, flat-top, edge 0 up.
 
 ## Descriptions
 
@@ -645,14 +623,13 @@ curl -s -o klaun.webp "$API/v1/assets/moloch/klaun_front@512.webp"
 
 Every query takes `id` (a comma-separated list of ids), `name` (part of the name in any language, ignoring case and Polish letters – `lowca` finds "Łowca"; with `exact=true` the whole name), `limit` and `offset` (paging, default 100, at most 500). Lists are comma-separated (at most 30 values, each at most 64 characters); each parameter may appear once. Put the URL in quotes so the shell does not read `&`.
 
-| Route                   | Results                  | More parameters                                                                                                                                                                                                                                                                      |
-| ----------------------- | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `/v1/query/tiles`       | tiles with their army id | `army`, `category` (lists); `mechanic` (a feature anywhere on the tile, also inside Moduł features) refined by `min_strength` and `side`; `hp`, `min_hp`, `max_hp`; `initiative`, `min_initiative`; `copies`, `min_copies`; `fields` (only these fields, e.g. `id,name,copies,army`) |
-| `/v1/query/armies`      | whole army files         | `origin` (list), `official` (`true`/`false`), `fields` (e.g. `id,name,display`)                                                                                                                                                                                                      |
-| `/v1/query/mechanics`   | mechanics                | `kind`, `placement` (lists), `used_by` (army id)                                                                                                                                                                                                                                     |
-| `/v1/query/markers`     | marker types             | `placement` (list)                                                                                                                                                                                                                                                                   |
-| `/v1/query/skins`       | army skins               | `army` (list)                                                                                                                                                                                                                                                                        |
-| `/v1/query/board_skins` | board skins              | `default` (`true`/`false`)                                                                                                                                                                                                                                                           |
+| Route                 | Results                  | More parameters                                                                                                                                                                                                                                                                      |
+| --------------------- | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `/v1/query/tiles`     | tiles with their army id | `army`, `category` (lists); `mechanic` (a feature anywhere on the tile, also inside Moduł features) refined by `min_strength` and `side`; `hp`, `min_hp`, `max_hp`; `initiative`, `min_initiative`; `copies`, `min_copies`; `fields` (only these fields, e.g. `id,name,copies,army`) |
+| `/v1/query/armies`    | whole army files         | `origin` (list), `official` (`true`/`false`), `fields` (e.g. `id,name,display`)                                                                                                                                                                                                      |
+| `/v1/query/mechanics` | mechanics                | `kind`, `placement` (lists), `used_by` (army id)                                                                                                                                                                                                                                     |
+| `/v1/query/markers`   | marker types             | `placement` (list)                                                                                                                                                                                                                                                                   |
+| `/v1/query/skins`     | army skins               | `army` (list)                                                                                                                                                                                                                                                                        |
 
 By id or name:
 
@@ -676,7 +653,6 @@ curl -s "$API/v1/query/tiles?mechanic=modify_stat&side=enemy"
 curl -s "$API/v1/query/tiles?category=warrior,module&min_hp=2&fields=id,name"
 curl -s "$API/v1/query/tiles?min_initiative=3&fields=id,name,army"
 curl -s "$API/v1/query/mechanics?kind=effect&used_by=borgo"
-curl -s "$API/v1/query/board_skins?default=true"
 ```
 
 Paging – the first 10 tiles, then the next 10 (`total` says how many match):
@@ -705,7 +681,7 @@ In PowerShell, `Invoke-RestMethod` turns an answer into objects:
 
 ## Versioning
 
-- **`/v1/` never changes meaning.** Files, fields and query parameters keep what they mean; new optional fields, files and query parameters may be added. A breaking change goes to `/v2/`, with `/v1/` kept for a deprecation period.
+- **`/v1/` never changes meaning.** Files, fields and query parameters keep what they mean; new optional fields, files and query parameters may be added. A breaking change goes to `/v2/`, with `/v1/` kept for a deprecation period. The one exception, before the public launch: data release 0.8.0 removed the board skins (`board_skins/`, its query route and schemas) – table backgrounds are the game app's own content.
 - **`dataset_version`** (semver) changes with every data release: minor for new content (an army, a skin), patch for corrections. Clients compare it to detect new data. See [`CHANGELOG.md`](CHANGELOG.md).
 
 ## Development

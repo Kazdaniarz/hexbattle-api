@@ -6,7 +6,7 @@ import { Anchor, ArmyScopedId, AssetRef, Id, Side, Text } from './common.ts';
 
 /* * Ids */
 describe('Id', () => {
-	it.each(['melee', 'iron_gang', 'zniszczone_miasto2013', 'oficer_i'])('accepts %s', (value) => {
+	it.each(['melee', 'iron_gang', 'edycja2013', 'oficer_i'])('accepts %s', (value) => {
 		expect(Id.safeParse(value).success).toBe(true);
 	});
 	it.each(['Melee', 'żeton', 'iron-gang', '_melee', 'melee_', 'a__b', '', 'moloch.klaun'])(

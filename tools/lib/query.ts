@@ -4,8 +4,6 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import {
-	BoardSkin,
-	BoardSkinsIndex,
 	Index,
 	MarkersFile,
 	MechanicsFile,
@@ -16,8 +14,6 @@ import {
 	type ArmyQuery,
 	type ArmyQueryResult,
 	type ArmyResult,
-	type BoardSkinQuery,
-	type BoardSkinQueryResult,
 	type Feature,
 	type MarkerQuery,
 	type MarkerQueryResult,
@@ -43,7 +39,6 @@ export interface Catalogue {
 	mechanics: Mechanic[];
 	markers: MarkerType[];
 	skins: Skin[];
-	boardSkins: BoardSkin[];
 }
 
 /** Reads and validates a built release (`<dist>/v1/`): the index and every file it links to. */
@@ -51,15 +46,13 @@ export async function loadCatalogue(v1Dir: string): Promise<Catalogue> {
 	const read = async (file: string): Promise<unknown> => JSON.parse(await readFile(path.join(v1Dir, file), 'utf8'));
 	const index = Index.parse(await read('index.json'));
 	const skinsIndex = SkinsIndex.parse(await read(index.files.skins));
-	const boardSkinsIndex = BoardSkinsIndex.parse(await read(index.files.board_skins));
-	const [armies, skins, boardSkins] = await Promise.all([
+	const [armies, skins] = await Promise.all([
 		Promise.all(index.armies.map(async (entry) => ReleaseArmy.parse(await read(entry.href)))),
 		Promise.all(skinsIndex.skins.map(async (entry) => Skin.parse(await read(entry.href)))),
-		Promise.all(boardSkinsIndex.board_skins.map(async (entry) => BoardSkin.parse(await read(entry.href)))),
 	]);
 	const { mechanics } = MechanicsFile.parse(await read(index.files.mechanics));
 	const { markers } = MarkersFile.parse(await read(index.files.markers));
-	return { armies, mechanics, markers, skins, boardSkins };
+	return { armies, mechanics, markers, skins };
 }
 
 /* * Parameters */
@@ -206,15 +199,6 @@ export function queryMarkers(catalogue: Catalogue, query: MarkerQuery): MarkerQu
 export function querySkins(catalogue: Catalogue, query: SkinQuery): SkinQueryResult {
 	const matches = catalogue.skins.filter(
 		(skin) => matchesLookup(skin, query) && (query.army === undefined || query.army.includes(skin.army)),
-	);
-	return { query, total: matches.length, results: page(matches, query) };
-}
-
-export function queryBoardSkins(catalogue: Catalogue, query: BoardSkinQuery): BoardSkinQueryResult {
-	const matches = catalogue.boardSkins.filter(
-		(boardSkin) =>
-			matchesLookup(boardSkin, query) &&
-			(query.default === undefined || (boardSkin.default === true) === query.default),
 	);
 	return { query, total: matches.length, results: page(matches, query) };
 }

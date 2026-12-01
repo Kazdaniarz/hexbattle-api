@@ -20,11 +20,10 @@ describe('data/', async () => {
 	it('parses without schema errors', () => {
 		expect(source.issues).toEqual([]);
 	});
-	it('has the registry, the markers and at least one army and board skin', () => {
+	it('has the registry, the markers and at least one army', () => {
 		expect(source.mechanics).toBeDefined();
 		expect(source.markers).toBeDefined();
 		expect(source.armies.length).toBeGreaterThan(0);
-		expect(source.boardSkins.length).toBeGreaterThan(0);
 	});
 	it('passes the release checks with only language warnings', () => {
 		const issues = validate(source, { release: true, requireLangs: [] });

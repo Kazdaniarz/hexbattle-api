@@ -34,8 +34,6 @@ describe('build', () => {
 		expect(issues).toEqual([]);
 		expect([...files.keys()].sort()).toEqual([
 			'armies/testowa.json',
-			'board_skins/index.json',
-			'board_skins/plansza.json',
 			'boards.json',
 			'index.json',
 			'markers.json',
@@ -56,6 +54,12 @@ describe('build', () => {
 			build: 'release',
 		});
 	});
+	it('links no board skins (game-app content), while the index schema still reads an older release that did', () => {
+		const index = files.get('index.json') as Index;
+		expect(index.files).not.toHaveProperty('board_skins');
+		const older = { ...index, files: { ...index.files, board_skins: 'board_skins/index.json' } };
+		expect(RELEASE_SCHEMAS.index.safeParse(older).success).toBe(true);
+	});
 	it('produces files that parse with the published schemas', () => {
 		const schemaFor = (file: string) => {
 			if (file === 'index.json') return RELEASE_SCHEMAS.index;
@@ -63,10 +67,8 @@ describe('build', () => {
 			if (file === 'mechanics.json') return RELEASE_SCHEMAS.mechanics;
 			if (file === 'markers.json') return RELEASE_SCHEMAS.markers;
 			if (file === 'skins/index.json') return RELEASE_SCHEMAS.skins_index;
-			if (file === 'board_skins/index.json') return RELEASE_SCHEMAS.board_skins_index;
 			if (file.startsWith('armies/')) return RELEASE_SCHEMAS.army;
 			if (file.startsWith('skins/')) return RELEASE_SCHEMAS.skin;
-			if (file.startsWith('board_skins/')) return RELEASE_SCHEMAS.board_skin;
 			return undefined;
 		};
 		for (const [file, value] of files) {

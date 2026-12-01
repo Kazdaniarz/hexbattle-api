@@ -8,7 +8,7 @@ import { z } from 'zod';
 /** ASCII slug: lowercase letters and digits, `_` separators, Polish letters transliterated (ż→z, ł→l…). */
 const SLUG = '[a-z0-9]+(?:_[a-z0-9]+)*';
 
-/** Plain id (army, mechanic, marker, board skin): `iron_gang`, `melee`, `zniszczone_miasto2013`. */
+/** Plain id (army, mechanic, marker): `iron_gang`, `melee`, `oficer_i`. */
 export const Id = z.string().regex(new RegExp(`^${SLUG}$`), 'expected a snake_case ASCII id');
 export type Id = z.infer<typeof Id>;
 
