@@ -2,7 +2,7 @@
 
 Data API of HexBattle Online: the armies, tiles, mechanics and markers of the board game Neuroshima Hex (edition 3.0, Portal Games) as versioned, validated JSON.
 
-> **Status: live.** The public API runs at `https://api.hexbattle.online/v1/` (data release 0.8.0: the four base armies in Portal's release order with their skins – Rok Molocha, Klasyczna and Retro for each army, Alternatywna for each Sztab, the Retro skins with their own markers – links to the army manuals, and pictures of the Moduł link and core; table backgrounds are no longer served – they are the game app's own content). You can also [run your own copy](#running-your-own-copy) – every example in this README works with both.
+> **Status: live.** The public API runs at `https://api.hexbattle.online/v1/` (data release 0.8.1: the four base armies in Portal's release order with their skins – Rok Molocha, Klasyczna and Retro for each army, Alternatywna for each Sztab, the Retro skins with their own markers – links to the army manuals, and pictures of the Moduł link and core; table backgrounds are no longer served – they are the game app's own content). You can also [run your own copy](#running-your-own-copy) – every example in this README works with both.
 
 **Contents:** [Using the public API](#using-the-public-api) · [Running your own copy](#running-your-own-copy) · [What the API serves](#what-the-api-serves) · [Files and folders](#files-and-folders) · [Data structure](#data-structure) · [Images](#images) · [Descriptions](#descriptions) · [Using the API with curl](#using-the-api-with-curl) · [Versioning](#versioning) · [Development](#development) · [Security](#security) · [Licence](#licence)
 
@@ -154,7 +154,7 @@ The example below is the tile in the next section's first JSON example – the s
 ```json
 {
 	"meta": {
-		"dataset_version": "0.8.0",
+		"dataset_version": "0.8.1",
 		"schema_version": "2.0.0",
 		"languages": ["pl"],
 		"generated_at": "2026-11-13T14:03:04.864Z",
@@ -234,7 +234,7 @@ Example (Moloch, its 23 tiles left out):
 	"origin": "base_game",
 	"release": { "order": 0, "place": 1 },
 	"display": {
-		"colors": { "primary": "#8D2418", "secondary": "#4E0505", "layout": "solid" },
+		"colors": { "primary": "#C4210A", "secondary": "#4E0505", "layout": "solid" },
 		"logo": { "image": "moloch/logo.svg" },
 		"back": "moloch/back.png",
 		"edition": { "pl": "Wydanie 20-lecia" },
