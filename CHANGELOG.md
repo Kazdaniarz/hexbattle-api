@@ -2,6 +2,10 @@
 
 Data releases of the HexBattle Online data API (`dataset_version` in `/v1/index.json`). Dates are Europe/Warsaw dates.
 
+## 0.8.1 – 2026-12-05
+
+- Moloch ma jaśniejszy kolor główny: `display.colors.primary` `#8D2418` → `#C4210A` (wskaźnik armii w aplikacji gry czytelny na ciemnym tle)
+
 ## 0.8.0 – 2026-12-01
 
 - Skórki planszy (tła stołu) nie są już danymi API: usunięte `board_skins/` (lista, rekord „Zniszczone miasto (2013)” i jego obrazy), trasa `/v1/query/board_skins` i ich schematy; `index.json` nie ma już `files.board_skins`. Skórki planszy są teraz zawartością aplikacji gry. API zostawia układ planszy (`boards.json`) (`@hexbattle/schema` 2.0.0)
