@@ -2,7 +2,7 @@
 
 Data API of HexBattle Online: the armies, tiles, mechanics and markers of the board game Neuroshima Hex (edition 3.0, Portal Games) as versioned, validated JSON.
 
-> **Status: live.** The public API runs at `https://api.hexbattle.online/v1/` (data release 0.8.1: the four base armies in Portal's release order with their skins – Rok Molocha, Klasyczna and Retro for each army, Alternatywna for each Sztab, the Retro skins with their own markers – links to the army manuals, and pictures of the Moduł link and core; table backgrounds are no longer served – they are the game app's own content). You can also [run your own copy](#running-your-own-copy) – every example in this README works with both.
+> **Status: live.** The public API runs at `https://api.hexbattle.online/v1/` (data release 0.9.0: the four base armies in Portal's release order with their skins – Rok Molocha, Klasyczna and Retro for each army, Alternatywna for each Sztab, the Retro skins with their own markers – links to the army manuals, and pictures of the Moduł link and core, mechanic descriptions with the values each army uses and named variants; table backgrounds are no longer served – they are the game app's own content). You can also [run your own copy](#running-your-own-copy) – every example in this README works with both.
 
 **Contents:** [Using the public API](#using-the-public-api) · [Running your own copy](#running-your-own-copy) · [What the API serves](#what-the-api-serves) · [Files and folders](#files-and-folders) · [Data structure](#data-structure) · [Images](#images) · [Descriptions](#descriptions) · [Using the API with curl](#using-the-api-with-curl) · [Versioning](#versioning) · [Development](#development) · [Security](#security) · [Licence](#licence)
 
@@ -154,8 +154,8 @@ The example below is the tile in the next section's first JSON example – the s
 ```json
 {
 	"meta": {
-		"dataset_version": "0.8.1",
-		"schema_version": "2.0.0",
+		"dataset_version": "0.9.0",
+		"schema_version": "2.1.0",
 		"languages": ["pl"],
 		"generated_at": "2026-11-13T14:03:04.864Z",
 		"build": "release"
@@ -357,7 +357,7 @@ A Moduł keeps its effect in the centre, with the side it applies to (Posterunek
 
 ### Mechanic – `mechanics.json`
 
-The file holds `terms` (shared word forms, e.g. `terms.side.enemy` = "wrogich") and `mechanics`. A mechanic: `id`, `kind` (`attack`, `defense`, `net`, `connector`, `trap`, `container`, `ability`, `initiative`, `effect`, `status`, `army_rule`), `name`, optional `name_plural`, `description` (player-facing, may be a [template](#descriptions)), `placement` (where it may appear: `edge`, `corner`, `slot`, `center`, `none`), `params` (each with `type`, `required`, `values`, `min`, `max`, `exclude`, `labels`, `signed`, `ref`), `allowed_categories`, `tile_categories` (the tile types that may carry it, e.g. Bitwa only on `instant` and `implant`; absent = any), `badge_count`, `scope` (army-specific), `images` (how it looks on a tile: `image` in the tile frame – the hex filling a 891×771 canvas, transparent outside, the icon where it sits on a tile; optional `params` for a variant, e.g. `{ "template": "bomb" }`; `mono: true` for a plain black glyph an app may draw in another colour; a picture without `params` is the general one), `official`.
+The file holds `terms` (shared word forms, e.g. `terms.side.enemy` = "wrogich") and `mechanics`. A mechanic: `id`, `kind` (`attack`, `defense`, `net`, `connector`, `trap`, `container`, `ability`, `initiative`, `effect`, `status`, `army_rule`), `name`, optional `name_plural`, `description` (player-facing, may be a [template](#descriptions)), `placement` (where it may appear: `edge`, `corner`, `slot`, `center`, `none`), `params` (each with `type`, `required`, `values`, `min`, `max`, `exclude`, `labels`, `signed`, `ref`), `allowed_categories`, `tile_categories` (the tile types that may carry it, e.g. Bitwa only on `instant` and `implant`; absent = any), `badge_count`, `scope` (army-specific), `images` (how it looks on a tile: `image` in the tile frame – the hex filling a 891×771 canvas, transparent outside, the icon where it sits on a tile; optional `params` for a variant, e.g. `{ "template": "bomb" }`; `mono: true` for a plain black glyph an app may draw in another colour; a picture without `params` is the general one), `variants` (named variants for lists that show one mechanic used with different values apart: `params` – the values that make the variant – and `name`, e.g. Nadanie cechy with `{ "ability": "mobility" }` = "Nadanie Mobilności"; the first variant whose params all match a feature's values names it), `official`.
 
 Example (Modyfikator):
 

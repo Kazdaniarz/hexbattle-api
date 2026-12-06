@@ -2,6 +2,11 @@
 
 Data releases of the HexBattle Online data API (`dataset_version` in `/v1/index.json`). Dates are Europe/Warsaw dates.
 
+## 0.9.0 – 2026-12-06
+
+- Zamiana ataku opisuje kierunek zamiany: parametr `both_ways` ma etykiety, a opis – „z ciosu na strzał lub odwrotnie” dla zamiany w obie strony (Kwatermistrz Hegemonii), „na atak innego typu” dla zamiany w jedną stronę
+- Nazwane warianty mechanik (`variants`: wartości parametrów + własna nazwa) – lista pokazująca jedną mechanikę użytą z różnymi wartościami osobno nazywa każdy wariant: „Nadanie Mobilności” (Nadanie cechy z `ability: mobility`), „Zamiana Ciosu i Strzału” (Zamiana ataku w obie strony) (`@hexbattle/schema` 2.1.0)
+
 ## 0.8.1 – 2026-12-05
 
 - Moloch ma jaśniejszy kolor główny: `display.colors.primary` `#8D2418` → `#C4210A` (wskaźnik armii w aplikacji gry czytelny na ciemnym tle)
