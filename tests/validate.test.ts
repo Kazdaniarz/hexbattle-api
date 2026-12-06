@@ -130,6 +130,26 @@ const CASES: Case[] = [
 			]),
 	},
 	{
+		code: 'E_MECH_VARIANT',
+		name: 'a named variant for a parameter the mechanic lacks',
+		change: (s) => (mechanicOf(s, 'modify_stat').variants = [{ params: { size: 2 }, name: { pl: 'Duży' } }]),
+	},
+	{
+		code: 'E_PARAM_VALUE',
+		name: 'a named variant for a value the parameter refuses',
+		change: (s) =>
+			(mechanicOf(s, 'modify_stat').variants = [{ params: { stat: 'speed' }, name: { pl: 'Szybkość' } }]),
+	},
+	{
+		code: 'E_MECH_VARIANT',
+		name: 'two named variants for the same parameters',
+		change: (s) =>
+			(mechanicOf(s, 'modify_stat').variants = [
+				{ params: { stat: 'melee' }, name: { pl: 'Modyfikator ciosu' } },
+				{ params: { stat: 'melee' }, name: { pl: 'Siła ciosu' } },
+			]),
+	},
+	{
 		code: 'E_PARAM_LABELS',
 		name: 'labels without a value',
 		change: (s) => {

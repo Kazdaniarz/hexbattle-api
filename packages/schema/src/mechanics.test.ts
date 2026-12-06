@@ -56,6 +56,13 @@ describe('Mechanic', () => {
 		expect(Mechanic.safeParse({ ...melee, placement: [] }).success).toBe(false);
 		expect(Mechanic.safeParse({ ...melee, params: { strength: { type: 'float' } } }).success).toBe(false);
 	});
+	it('accepts named variants: their values and a name, never empty', () => {
+		const named = { ...melee, variants: [{ params: { strength: 2 }, name: { pl: 'Mocny cios' } }] };
+		expect(Mechanic.safeParse(named).success).toBe(true);
+		expect(Mechanic.safeParse({ ...melee, variants: [] }).success).toBe(false);
+		expect(Mechanic.safeParse({ ...melee, variants: [{ params: {}, name: { pl: 'Cios' } }] }).success).toBe(false);
+		expect(Mechanic.safeParse({ ...melee, variants: [{ params: { strength: 2 } }] }).success).toBe(false);
+	});
 	it('accepts pictures: a general one and variants picked by params, a mono glyph', () => {
 		const pictures = [
 			{ image: 'mechanics/melee.png' },

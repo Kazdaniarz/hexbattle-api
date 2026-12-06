@@ -71,6 +71,21 @@ export const MechanicImage = z
 	.meta({ id: 'MechanicImage' });
 export type MechanicImage = z.infer<typeof MechanicImage>;
 
+/* * Variants */
+
+/**
+ * A variant's own name, for lists that show one mechanic used with different values apart (e.g. Nadanie cechy with
+ * `ability: mobility` = „Nadanie Mobilności”). `params` are the values that make the variant; the first variant whose
+ * params all match a feature's values names it.
+ */
+export const MechanicVariant = z
+	.strictObject({
+		params: z.record(Id, ParamValue).refine((params) => Object.keys(params).length > 0, 'a variant needs params'),
+		name: Text,
+	})
+	.meta({ id: 'MechanicVariant' });
+export type MechanicVariant = z.infer<typeof MechanicVariant>;
+
 /* * Mechanic */
 
 /** One registry entry. `description` is player-facing and may be a template filled from the feature's values. */
@@ -94,6 +109,8 @@ export const Mechanic = z
 		badge_count: z.int().min(1).optional(),
 		// ? how it looks on a tile: the general picture and variants picked by the feature's params
 		images: z.array(MechanicImage).min(1).optional(),
+		// ? named variants: one mechanic used with different values, each shown under its own name
+		variants: z.array(MechanicVariant).min(1).optional(),
 		official: z.boolean(),
 	})
 	.meta({ id: 'Mechanic' });

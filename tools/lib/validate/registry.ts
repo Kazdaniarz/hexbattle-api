@@ -27,6 +27,28 @@ export function checkMechanics(ctx: Context, mechanics: readonly Mechanic[]): vo
 			checkTemplate(ctx, `${path}.description.${lang}`, mechanic, lang);
 		}
 		checkImages(ctx, path, mechanic);
+		checkVariants(ctx, path, mechanic);
+	});
+}
+
+/** Named variants: each variant's params are the mechanic's own with valid values, no two for the same params. */
+function checkVariants(ctx: Context, path: string, mechanic: Mechanic): void {
+	const seen = new Set<string>();
+	(mechanic.variants ?? []).forEach((variant, index) => {
+		const at = `${path}.variants[${String(index)}]`;
+		for (const [name, value] of Object.entries(variant.params)) {
+			const spec = mechanic.params?.[name];
+			if (spec === undefined) {
+				ctx.report('E_MECH_VARIANT', FILE, `${at}.params.${name}`, `${mechanic.id}: no parameter "${name}"`);
+				continue;
+			}
+			checkValue(ctx, FILE, `${at}.params.${name}`, value, spec, `${mechanic.id}.${name}`);
+		}
+		const key = JSON.stringify(Object.entries(variant.params).sort(([a], [b]) => a.localeCompare(b)));
+		if (seen.has(key)) {
+			ctx.report('E_MECH_VARIANT', FILE, at, `${mechanic.id}: two variants for the same parameters`);
+		}
+		seen.add(key);
 	});
 }
 

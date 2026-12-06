@@ -465,11 +465,30 @@
 				},
 				"both_ways": {
 					"type": "boolean",
-					"default": false
+					"default": false,
+					"values": [true, false],
+					"labels": {
+						"true": {
+							"pl": "z ciosu na strzał lub odwrotnie"
+						},
+						"false": {
+							"pl": "na atak innego typu"
+						}
+					}
 				}
 			},
+			"variants": [
+				{
+					"params": {
+						"both_ways": true
+					},
+					"name": {
+						"pl": "Zamiana Ciosu i Strzału"
+					}
+				}
+			],
 			"description": {
-				"pl": "Raz w Bitwie każda połączona jednostka może zamienić jeden swój atak – z jednej ścianki żetonu, w jednym segmencie – na atak innego typu o tej samej sile. Decyzję podejmuje się w segmencie Inicjatywy tej jednostki. Dodatkowe premie do siły ataku (obu typów) działają."
+				"pl": "Raz w Bitwie każda połączona jednostka może zamienić jeden swój atak – z jednej ścianki żetonu, w jednym segmencie – {both_ways}, o tej samej sile. Decyzję podejmuje się w segmencie Inicjatywy tej jednostki. Dodatkowe premie do siły ataku (obu typów) działają."
 			}
 		},
 		{
@@ -497,6 +516,16 @@
 					"ref": "mechanic"
 				}
 			},
+			"variants": [
+				{
+					"params": {
+						"ability": "mobility"
+					},
+					"name": {
+						"pl": "Nadanie Mobilności"
+					}
+				}
+			],
 			"description": {
 				"pl": "Połączone jednostki zyskują cechę {ability}. Z zyskanej tak cechy można skorzystać raz na turę. Można zyskać wiele tych samych cech z różnych źródeł, każda taka cecha może być użyta indywidualnie. Jednostka traci zyskaną cechę po utracie połączenia z Modułem."
 			}
