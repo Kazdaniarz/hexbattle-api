@@ -2,6 +2,10 @@
 
 Data releases of the HexBattle Online data API (`dataset_version` in `/v1/index.json`). Dates are Europe/Warsaw dates.
 
+## 0.9.1 – 2026-12-07
+
+- Posterunek, skórka „Retro”: nowy obraz Skopera (nowy symbol na środku: bateria ze strzałką i dwiema błyskawicami) i w tej skórce nowy obraz mechaniki Przekierowanie Modułu (ten sam symbol)
+
 ## 0.9.0 – 2026-12-06
 
 - Zamiana ataku opisuje kierunek zamiany: parametr `both_ways` ma etykiety, a opis – „z ciosu na strzał lub odwrotnie” dla zamiany w obie strony (Kwatermistrz Hegemonii), „na atak innego typu” dla zamiany w jedną stronę
