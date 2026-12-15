@@ -11,32 +11,78 @@
 	"order": 3,
 	"tiles": {
 		"moloch.sztab": {
-			"front": "skins/moloch/klasyczna/sztab_front.png"
+			"front": "skins/moloch/klasyczna/sztab_front.png",
+			"badges": [
+				{
+					"feature": 6,
+					"slot": "c5",
+					"pos": {
+						"x": -0.309,
+						"y": -0.534
+					}
+				},
+				{
+					"feature": 7,
+					"slot": "c2",
+					"pos": {
+						"x": 0.314,
+						"y": 0.535
+					}
+				}
+			]
 		},
 		"moloch.szerszen": {
 			"front": "skins/moloch/klasyczna/szerszen_front.png",
 			"badges": [
 				{
 					"feature": 1,
-					"slot": "c4"
+					"slot": "c4",
+					"pos": {
+						"x": -0.551,
+						"y": -0.127
+					}
 				}
 			]
 		},
 		"moloch.lowca": {
-			"front": "skins/moloch/klasyczna/lowca_front.png"
+			"front": "skins/moloch/klasyczna/lowca_front.png",
+			"badges": [
+				{
+					"feature": 4,
+					"slot": "e2",
+					"pos": {
+						"x": 0.464,
+						"y": 0.262
+					}
+				}
+			]
 		},
 		"moloch.opancerzony_lowca": {
 			"front": "skins/moloch/klasyczna/opancerzony_lowca_front.png",
 			"badges": [
 				{
 					"feature": 8,
-					"slot": "c1"
+					"slot": "c1",
+					"pos": {
+						"x": 0.626,
+						"y": -0.007
+					}
 				}
 			]
 		},
 		"moloch.hybryda": {
 			"front": "skins/moloch/klasyczna/hybryda_front.png",
-			"turn": 4
+			"turn": 4,
+			"badges": [
+				{
+					"feature": 1,
+					"slot": "c5",
+					"pos": {
+						"x": -0.342,
+						"y": -0.485
+					}
+				}
+			]
 		},
 		"moloch.wartownik": {
 			"front": "skins/moloch/klasyczna/wartownik_front.png",
@@ -47,34 +93,134 @@
 			"badges": [
 				{
 					"feature": 3,
-					"slot": "c5"
+					"slot": "c5",
+					"pos": {
+						"x": -0.305,
+						"y": -0.534
+					}
 				}
 			]
 		},
 		"moloch.obronca": {
-			"front": "skins/moloch/klasyczna/obronca_front.png"
+			"front": "skins/moloch/klasyczna/obronca_front.png",
+			"badges": [
+				{
+					"feature": 3,
+					"slot": "c5",
+					"pos": {
+						"x": -0.316,
+						"y": -0.519
+					}
+				},
+				{
+					"feature": 4,
+					"slot": "c0",
+					"pos": {
+						"x": 0.288,
+						"y": -0.519
+					}
+				}
+			]
 		},
 		"moloch.szturmowiec": {
-			"front": "skins/moloch/klasyczna/szturmowiec_front.png"
+			"front": "skins/moloch/klasyczna/szturmowiec_front.png",
+			"badges": [
+				{
+					"feature": 1,
+					"slot": "c5",
+					"pos": {
+						"x": -0.305,
+						"y": -0.534
+					}
+				},
+				{
+					"feature": 2,
+					"slot": "c0",
+					"pos": {
+						"x": 0.303,
+						"y": -0.53
+					}
+				},
+				{
+					"feature": 3,
+					"slot": "c3",
+					"pos": {
+						"x": -0.316,
+						"y": 0.535
+					}
+				}
+			]
 		},
 		"moloch.juggernaut": {
 			"front": "skins/moloch/klasyczna/juggernaut_front.png",
 			"badges": [
 				{
 					"feature": 5,
-					"slot": "c2"
+					"slot": "c2",
+					"pos": {
+						"x": 0.311,
+						"y": 0.539
+					}
 				},
 				{
 					"feature": 6,
-					"slot": "c3"
+					"slot": "c3",
+					"pos": {
+						"x": -0.309,
+						"y": 0.539
+					}
 				}
 			]
 		},
 		"moloch.dzialko_gaussa": {
-			"front": "skins/moloch/klasyczna/dzialko_gaussa_front.png"
+			"front": "skins/moloch/klasyczna/dzialko_gaussa_front.png",
+			"badges": [
+				{
+					"feature": 1,
+					"slot": "c5",
+					"pos": {
+						"x": -0.309,
+						"y": -0.534
+					}
+				},
+				{
+					"feature": 2,
+					"slot": "c0",
+					"pos": {
+						"x": 0.311,
+						"y": -0.538
+					}
+				}
+			]
 		},
 		"moloch.klaun": {
-			"front": "skins/moloch/klasyczna/klaun_front.png"
+			"front": "skins/moloch/klasyczna/klaun_front.png",
+			"badges": [
+				{
+					"feature": 2,
+					"slot": "c5",
+					"pos": {
+						"x": -0.316,
+						"y": -0.534
+					}
+				},
+				{
+					"feature": 3,
+					"slot": "c4",
+					"pos": {
+						"x": -0.636,
+						"y": 0
+					}
+				},
+				{
+					"feature": 4,
+					"slot": "c3",
+					"pos": {
+						"x": -0.316,
+						"y": 0.55
+					}
+				}
+			]
 		},
 		"moloch.sieciarz": {
 			"front": "skins/moloch/klasyczna/sieciarz_front.png"
@@ -84,11 +230,19 @@
 			"badges": [
 				{
 					"feature": 1,
-					"slot": "c2"
+					"slot": "c2",
+					"pos": {
+						"x": 0.311,
+						"y": 0.558
+					}
 				},
 				{
 					"feature": 2,
-					"slot": "c3"
+					"slot": "c3",
+					"pos": {
+						"x": -0.316,
+						"y": 0.554
+					}
 				}
 			]
 		},

@@ -11,14 +11,60 @@
 	"order": 3,
 	"tiles": {
 		"borgo.sztab": {
-			"front": "skins/borgo/klasyczna/sztab_front.png"
+			"front": "skins/borgo/klasyczna/sztab_front.png",
+			"badges": [
+				{
+					"feature": 6,
+					"slot": "c5",
+					"pos": {
+						"x": -0.305,
+						"y": -0.523
+					}
+				},
+				{
+					"feature": 7,
+					"slot": "c2",
+					"pos": {
+						"x": 0.311,
+						"y": 0.531
+					}
+				}
+			]
 		},
 		"borgo.mutant": {
 			"front": "skins/borgo/klasyczna/mutant_front.png",
-			"turn": 3
+			"turn": 3,
+			"badges": [
+				{
+					"feature": 3,
+					"slot": "c4",
+					"pos": {
+						"x": -0.564,
+						"y": 0.104
+					}
+				}
+			]
 		},
 		"borgo.super_mutant": {
-			"front": "skins/borgo/klasyczna/super_mutant_front.png"
+			"front": "skins/borgo/klasyczna/super_mutant_front.png",
+			"badges": [
+				{
+					"feature": 6,
+					"slot": "c3",
+					"pos": {
+						"x": -0.309,
+						"y": 0.531
+					}
+				},
+				{
+					"feature": 7,
+					"slot": "c2",
+					"pos": {
+						"x": 0.299,
+						"y": 0.543
+					}
+				}
+			]
 		},
 		"borgo.silacz": {
 			"front": "skins/borgo/klasyczna/silacz_front.png",
@@ -31,14 +77,28 @@
 			]
 		},
 		"borgo.szpon": {
-			"front": "skins/borgo/klasyczna/szpon_front.png"
+			"front": "skins/borgo/klasyczna/szpon_front.png",
+			"badges": [
+				{
+					"feature": 2,
+					"slot": "c4",
+					"pos": {
+						"x": -0.624,
+						"y": 0.004
+					}
+				}
+			]
 		},
 		"borgo.sieciarz": {
 			"front": "skins/borgo/klasyczna/sieciarz_front.png",
 			"badges": [
 				{
 					"feature": 2,
-					"slot": "c0"
+					"slot": "c0",
+					"pos": {
+						"x": 0.295,
+						"y": -0.534
+					}
 				}
 			]
 		},
@@ -47,7 +107,19 @@
 			"badges": [
 				{
 					"feature": 1,
-					"slot": "e0"
+					"slot": "e0",
+					"pos": {
+						"x": -0.124,
+						"y": -0.523
+					}
+				},
+				{
+					"feature": 2,
+					"slot": "c2",
+					"pos": {
+						"x": 0.299,
+						"y": 0.55
+					}
 				}
 			]
 		},
@@ -61,7 +133,17 @@
 			"front": "skins/borgo/klasyczna/oficer_front.png"
 		},
 		"borgo.super_oficer": {
-			"front": "skins/borgo/klasyczna/super_oficer_front.png"
+			"front": "skins/borgo/klasyczna/super_oficer_front.png",
+			"badges": [
+				{
+					"feature": 4,
+					"slot": "c3",
+					"pos": {
+						"x": -0.343,
+						"y": 0.581
+					}
+				}
+			]
 		},
 		"borgo.bitwa": {
 			"front": "skins/borgo/klasyczna/bitwa_front.png"

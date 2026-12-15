@@ -699,7 +699,11 @@
 							"at": {
 								"slot": "c3"
 							},
-							"category": "unit"
+							"category": "unit",
+							"pos": {
+								"x": -0.324,
+								"y": 0.549
+							}
 						}
 					]
 				}
