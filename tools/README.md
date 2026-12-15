@@ -22,6 +22,8 @@ tools/
 ├─ editor-schemas.ts         pnpm schema:editor: JSON Schemas for editor checks of data/ (git-ignored output)
 ├─ schema-declarations.ts    pnpm schema:declarations: the npm package's type declarations lose no type
 ├─ check-data-branch.ts      CI on data/… branches: only the data changed
+├─ readme-sync.ts            pnpm readme:sync: the README's data records and data release rewritten
+├─ check-data.ts             pnpm check:data: formatting and tests – what a data change can break (the dashboard)
 ├─ test-time-zones.ts        pnpm test:tz: the tests under several time zones
 ├─ lib/
 │  ├─ build.ts               the build steps in order, its report
@@ -35,14 +37,17 @@ tools/
 │  ├─ query.ts, server.ts    the query service and the local server
 │  ├─ http-headers.ts        the API's response headers (one source for the local server and the proxy)
 │  ├─ data-branch.ts         what a data branch may change
+│  ├─ readme-examples.ts     the README's JSON examples: finding them, their records, rewriting them
 │  └─ issues.ts              the build's issue list (codes, paths)
 └─ README.md
 ```
 
 ## Key files
 
-| File                    | What it does                                                                                                                |
-| ----------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| `build.ts`              | the one entry for a build; `--release` also requires what a public release needs (e.g. every official army's release order) |
-| `lib/validate/index.ts` | runs every cross-check after the schemas; each problem gets a stable code (`E_…`) and the path in the file                  |
-| `check-data-branch.ts`  | keeps the dashboard's publications to data only, so a data branch can never change code, workflows or dependencies          |
+| File                    | What it does                                                                                                                               |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `build.ts`              | the one entry for a build; `--release` also requires what a public release needs (e.g. every official army's release order)                |
+| `lib/validate/index.ts` | runs every cross-check after the schemas; each problem gets a stable code (`E_…`) and the path in the file                                 |
+| `check-data-branch.ts`  | keeps the dashboard's publications to data only, so a data branch can never change code, workflows or dependencies                         |
+| `readme-sync.ts`        | keeps the README's record examples equal to the data and its data release equal to the version; the dashboard runs it on every publication |
+| `check-data.ts`         | the dashboard's last step before a publication goes to GitHub: Prettier and the tests, so a data change never fails CI there               |

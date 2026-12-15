@@ -108,7 +108,7 @@ packages/schema/         @hexbattle/schema – Zod 4 schemas and TypeScript type
 data/                    source data: mechanics.json, markers.json, armies/, skins/ (data/README.md)
 assets.manifest.json     every image the data uses: published name → private master file, SHA-256, size
 tools/                   build, validation, image step, query service and server, manifest and editor-schema tools,
-                         the data branch check (tools/README.md)
+                         the README sync, the data checks (tools/README.md)
 tests/                   tests and test-only fixtures (never API data)
 docs/images/             diagrams used in this README (tile geometry)
 ```
@@ -701,15 +701,17 @@ pnpm assets:manifest      # update assets.manifest.json after adding or replacin
 pnpm images:fetch         # download the published images instead of using masters (--from, --force)
 pnpm schema:editor        # JSON Schemas for editor validation of data/ (VS Code picks them up)
 pnpm schema:declarations  # build @hexbattle/schema into a temp folder and fail if a type got lost on the way
+pnpm readme:sync          # rewrite this README's data records and data release from data/ and the version
+pnpm check:data           # the part of pnpm check a data change can break: formatting and tests
 ```
 
 Publishing `@hexbattle/schema` (maintainers): raise `version` in `packages/schema/package.json`, run `pnpm check`, then `pnpm --dir packages/schema publish --access public`. The package is built on `prepack`; only `dist/`, `README.md` and `LICENSE` go out. If the browser approval of a security key fails with pnpm, pack with `pnpm --dir packages/schema pack` and publish the file with `npm publish <file>.tgz --access public` (pack applies the publish settings; npm alone would not).
 
 `STAGED_ASSETS_DIR` (optional) adds image masters that are not published yet, stored under their published path; they win over `ASSETS_DIR` in the build and in `assets:manifest` (the dashboard uses it for images uploaded with unpublished changes).
 
-**Changes go through pull requests.** `main` is the live API: it is protected (no direct pushes, no force pushes) and a pull request merges only when CI passes (`pnpm check`). The maintainers' dashboard publishes data the same way, from branches named `data/…`; on those, CI also runs `node tools/check-data-branch.ts <base>`, which fails when anything besides `data/`, `assets.manifest.json`, `CHANGELOG.md` and the `version` in `package.json` changed. Each dashboard publication raises `dataset_version` by a patch and adds its `CHANGELOG.md` entry.
+**Changes go through pull requests.** `main` is the live API: it is protected (no direct pushes, no force pushes) and a pull request merges only when CI passes (`pnpm check`). The maintainers' dashboard publishes data the same way, from branches named `data/…`; on those, CI also runs `node tools/check-data-branch.ts <base>`, which fails when anything besides `data/`, `assets.manifest.json`, `CHANGELOG.md`, the `version` in `package.json` and this README's examples of data records and its data release (the status line's, the index example's `dataset_version`) changed. Each dashboard publication raises `dataset_version` by a patch, adds its `CHANGELOG.md` entry, brings this README's examples and data release up to date (`pnpm readme:sync`) and passes `pnpm check:data` before it goes up.
 
-Build issues have stable codes (`E_…` errors stop the build, `W_…` warnings don't); the full list with meanings is in `tools/lib/issues.ts`. The JSON examples in this README are checked against the schemas by the tests.
+Build issues have stable codes (`E_…` errors stop the build, `W_…` warnings don't); the full list with meanings is in `tools/lib/issues.ts`. The JSON examples in this README are checked against the schemas by the tests; the examples of a real army, tile, mechanic or marker must also equal its record in `data/` (an army's example leaves out only `tiles`), the index example must name the current schema and data versions and the status line the current data release – `pnpm readme:sync` rewrites them from the data and the versions, laid out by Prettier.
 
 ## Security
 
