@@ -2,7 +2,7 @@
 
 Data API of HexBattle Online: the armies, tiles, mechanics and markers of the board game Neuroshima Hex (edition 3.0, Portal Games) as versioned, validated JSON.
 
-> **Status: live.** The public API runs at `https://api.hexbattle.online/v1/` (data release 0.9.1: the four base armies in Portal's release order with their skins – Rok Molocha, Klasyczna and Retro for each army, Alternatywna for each Sztab, the Retro skins with their own markers – links to the army manuals, and pictures of the Moduł link and core, mechanic descriptions with the values each army uses and named variants; table backgrounds are no longer served – they are the game app's own content). You can also [run your own copy](#running-your-own-copy) – every example in this README works with both.
+> **Status: live.** The public API runs at `https://api.hexbattle.online/v1/` (data release 0.9.2: the four base armies in Portal's release order with their skins – Rok Molocha, Klasyczna and Retro for each army, Alternatywna for each Sztab, the Retro skins with their own markers – links to the army manuals, and pictures of the Moduł link and core, mechanic descriptions with the values each army uses and named variants; table backgrounds are no longer served – they are the game app's own content). You can also [run your own copy](#running-your-own-copy) – every example in this README works with both.
 
 **Contents:** [Using the public API](#using-the-public-api) · [Running your own copy](#running-your-own-copy) · [What the API serves](#what-the-api-serves) · [Files and folders](#files-and-folders) · [Data structure](#data-structure) · [Images](#images) · [Descriptions](#descriptions) · [Using the API with curl](#using-the-api-with-curl) · [Versioning](#versioning) · [Development](#development) · [Security](#security) · [Licence](#licence)
 
@@ -154,7 +154,7 @@ The example below is the tile in the next section's first JSON example – the s
 ```json
 {
 	"meta": {
-		"dataset_version": "0.9.1",
+		"dataset_version": "0.9.2",
 		"schema_version": "2.1.0",
 		"languages": ["pl"],
 		"generated_at": "2026-11-13T14:03:04.864Z",
@@ -302,9 +302,24 @@ Example – a warrior (Moloch Szturmowiec: Strzał on the top edge, two Inicjaty
 			"image": "moloch/szturmowiec_front.png",
 			"features": [
 				{ "mechanic": "ranged", "at": { "edge": 0 }, "params": { "strength": 1 } },
-				{ "mechanic": "initiative", "at": { "slot": "c5" }, "params": { "value": 2 } },
-				{ "mechanic": "initiative", "at": { "slot": "c0" }, "params": { "value": 1 } },
-				{ "mechanic": "toughness", "at": { "slot": "c3" }, "category": "unit" }
+				{
+					"mechanic": "initiative",
+					"at": { "slot": "c5" },
+					"params": { "value": 2 },
+					"pos": { "x": -0.289, "y": -0.516 }
+				},
+				{
+					"mechanic": "initiative",
+					"at": { "slot": "c0" },
+					"params": { "value": 1 },
+					"pos": { "x": 0.291, "y": -0.52 }
+				},
+				{
+					"mechanic": "toughness",
+					"at": { "slot": "c3" },
+					"category": "unit",
+					"pos": { "x": -0.293, "y": 0.519 }
+				}
 			]
 		}
 	],
