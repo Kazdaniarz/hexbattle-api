@@ -18,8 +18,20 @@
 			"turn": 2,
 			"badges": [
 				{
+					"feature": 1,
+					"slot": "c0",
+					"pos": {
+						"x": 0.273,
+						"y": -0.532
+					}
+				},
+				{
 					"feature": 2,
-					"slot": "e2"
+					"slot": "e2",
+					"pos": {
+						"x": 0.45,
+						"y": 0.268
+					}
 				}
 			]
 		},
@@ -29,7 +41,11 @@
 			"badges": [
 				{
 					"feature": 1,
-					"slot": "e2"
+					"slot": "e2",
+					"pos": {
+						"x": 0.549,
+						"y": 0.225
+					}
 				}
 			]
 		},
@@ -38,15 +54,27 @@
 			"badges": [
 				{
 					"feature": 2,
-					"slot": "c0"
+					"slot": "c0",
+					"pos": {
+						"x": 0.349,
+						"y": -0.492
+					}
 				},
 				{
 					"feature": 3,
-					"slot": "c4"
+					"slot": "c4",
+					"pos": {
+						"x": -0.493,
+						"y": 0.104
+					}
 				},
 				{
 					"feature": 4,
-					"slot": "c3"
+					"slot": "c3",
+					"pos": {
+						"x": -0.209,
+						"y": 0.516
+					}
 				}
 			]
 		},
@@ -54,8 +82,20 @@
 			"front": "skins/posterunek/rok_molocha/ckm_front.png",
 			"badges": [
 				{
+					"feature": 1,
+					"slot": "c5",
+					"pos": {
+						"x": -0.332,
+						"y": -0.527
+					}
+				},
+				{
 					"feature": 2,
-					"slot": "c4"
+					"slot": "c4",
+					"pos": {
+						"x": -0.632,
+						"y": -0.011
+					}
 				}
 			]
 		},
@@ -65,7 +105,11 @@
 			"badges": [
 				{
 					"feature": 1,
-					"slot": "c3"
+					"slot": "c3",
+					"pos": {
+						"x": -0.181,
+						"y": 0.454
+					}
 				}
 			]
 		},
@@ -74,7 +118,11 @@
 			"badges": [
 				{
 					"feature": 1,
-					"slot": "e2"
+					"slot": "e2",
+					"pos": {
+						"x": 0.507,
+						"y": 0.147
+					}
 				}
 			]
 		},

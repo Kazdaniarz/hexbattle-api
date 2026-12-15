@@ -11,15 +11,53 @@
 	"order": 4,
 	"tiles": {
 		"posterunek.sztab": {
-			"front": "skins/posterunek/retro/sztab_front.png"
+			"front": "skins/posterunek/retro/sztab_front.png",
+			"badges": [
+				{
+					"feature": 6,
+					"slot": "c5",
+					"pos": {
+						"x": -0.324,
+						"y": -0.569
+					}
+				},
+				{
+					"feature": 7,
+					"slot": "c3",
+					"pos": {
+						"x": -0.328,
+						"y": 0.573
+					}
+				},
+				{
+					"feature": 8,
+					"slot": "c2",
+					"pos": {
+						"x": 0.322,
+						"y": 0.57
+					}
+				}
+			]
 		},
 		"posterunek.biegacz": {
 			"front": "skins/posterunek/retro/biegacz_front.png",
 			"turn": 1,
 			"badges": [
 				{
+					"feature": 1,
+					"slot": "c5",
+					"pos": {
+						"x": -0.331,
+						"y": -0.575
+					}
+				},
+				{
 					"feature": 2,
-					"slot": "c2"
+					"slot": "c2",
+					"pos": {
+						"x": 0.326,
+						"y": 0.57
+					}
 				}
 			]
 		},
@@ -29,7 +67,11 @@
 			"badges": [
 				{
 					"feature": 1,
-					"slot": "c5"
+					"slot": "c5",
+					"pos": {
+						"x": -0.322,
+						"y": -0.572
+					}
 				}
 			]
 		},
@@ -38,20 +80,50 @@
 			"badges": [
 				{
 					"feature": 2,
-					"slot": "c2"
+					"slot": "c2",
+					"pos": {
+						"x": 0.33,
+						"y": 0.566
+					}
 				},
 				{
 					"feature": 3,
-					"slot": "c4"
+					"slot": "c4",
+					"pos": {
+						"x": -0.651,
+						"y": -0.003
+					}
 				},
 				{
 					"feature": 4,
-					"slot": "c5"
+					"slot": "c5",
+					"pos": {
+						"x": -0.324,
+						"y": -0.573
+					}
 				}
 			]
 		},
 		"posterunek.ckm": {
-			"front": "skins/posterunek/retro/ckm_front.png"
+			"front": "skins/posterunek/retro/ckm_front.png",
+			"badges": [
+				{
+					"feature": 1,
+					"slot": "c5",
+					"pos": {
+						"x": -0.324,
+						"y": -0.565
+					}
+				},
+				{
+					"feature": 2,
+					"slot": "c0",
+					"pos": {
+						"x": 0.33,
+						"y": -0.577
+					}
+				}
+			]
 		},
 		"posterunek.komandos": {
 			"front": "skins/posterunek/retro/komandos_front.png",
@@ -59,13 +131,27 @@
 			"badges": [
 				{
 					"feature": 1,
-					"slot": "c5"
+					"slot": "c5",
+					"pos": {
+						"x": -0.32,
+						"y": -0.569
+					}
 				}
 			]
 		},
 		"posterunek.likwidator": {
 			"front": "skins/posterunek/retro/likwidator_front.png",
-			"turn": 5
+			"turn": 5,
+			"badges": [
+				{
+					"feature": 1,
+					"slot": "c5",
+					"pos": {
+						"x": -0.322,
+						"y": -0.567
+					}
+				}
+			]
 		},
 		"posterunek.medyk": {
 			"front": "skins/posterunek/retro/medyk_front.png"

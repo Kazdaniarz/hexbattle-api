@@ -2,6 +2,10 @@
 
 Data releases of the HexBattle Online data API (`dataset_version` in `/v1/index.json`). Dates are Europe/Warsaw dates.
 
+## 0.9.4 – 2026-12-15
+
+- Fixing armies skins badges positions
+
 ## 0.9.3 – 2026-12-15
 
 - Fixing Mutant badge position
