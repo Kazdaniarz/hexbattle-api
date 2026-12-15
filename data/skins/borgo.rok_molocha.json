@@ -15,7 +15,17 @@
 		},
 		"borgo.mutant": {
 			"front": "skins/borgo/rok_molocha/mutant_front.png",
-			"turn": 3
+			"turn": 3,
+			"badges": [
+				{
+					"feature": 3,
+					"slot": "c4",
+					"pos": {
+						"x": -0.538,
+						"y": 0.097
+					}
+				}
+			]
 		},
 		"borgo.super_mutant": {
 			"front": "skins/borgo/rok_molocha/super_mutant_front.png"
@@ -26,7 +36,11 @@
 			"badges": [
 				{
 					"feature": 1,
-					"slot": "c5"
+					"slot": "c5",
+					"pos": {
+						"x": -0.326,
+						"y": -0.411
+					}
 				}
 			]
 		},
@@ -34,14 +48,36 @@
 			"front": "skins/borgo/rok_molocha/szpon_front.png"
 		},
 		"borgo.sieciarz": {
-			"front": "skins/borgo/rok_molocha/sieciarz_front.png"
+			"front": "skins/borgo/rok_molocha/sieciarz_front.png",
+			"badges": [
+				{
+					"feature": 2,
+					"slot": "c3",
+					"pos": {
+						"x": -0.293,
+						"y": 0.485
+					}
+				}
+			]
 		},
 		"borgo.zabojca": {
 			"front": "skins/borgo/rok_molocha/zabojca_front.png",
 			"badges": [
 				{
 					"feature": 1,
-					"slot": "c5"
+					"slot": "c5",
+					"pos": {
+						"x": -0.293,
+						"y": -0.523
+					}
+				},
+				{
+					"feature": 2,
+					"slot": "c2",
+					"pos": {
+						"x": 0.291,
+						"y": 0.497
+					}
 				}
 			]
 		},
@@ -59,7 +95,11 @@
 			"badges": [
 				{
 					"feature": 4,
-					"slot": "c2"
+					"slot": "c2",
+					"pos": {
+						"x": 0.303,
+						"y": 0.55
+					}
 				}
 			]
 		},

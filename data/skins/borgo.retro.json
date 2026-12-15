@@ -11,7 +11,25 @@
 	"order": 4,
 	"tiles": {
 		"borgo.sztab": {
-			"front": "skins/borgo/retro/sztab_front.png"
+			"front": "skins/borgo/retro/sztab_front.png",
+			"badges": [
+				{
+					"feature": 6,
+					"slot": "c5",
+					"pos": {
+						"x": -0.328,
+						"y": -0.569
+					}
+				},
+				{
+					"feature": 7,
+					"slot": "c2",
+					"pos": {
+						"x": 0.326,
+						"y": 0.577
+					}
+				}
+			]
 		},
 		"borgo.mutant": {
 			"front": "skins/borgo/retro/mutant_front.png",
@@ -19,7 +37,11 @@
 			"badges": [
 				{
 					"feature": 3,
-					"slot": "c5"
+					"slot": "c5",
+					"pos": {
+						"x": -0.322,
+						"y": -0.573
+					}
 				}
 			]
 		},
@@ -28,7 +50,19 @@
 			"badges": [
 				{
 					"feature": 6,
-					"slot": "c5"
+					"slot": "c5",
+					"pos": {
+						"x": -0.324,
+						"y": -0.569
+					}
+				},
+				{
+					"feature": 7,
+					"slot": "c2",
+					"pos": {
+						"x": 0.33,
+						"y": 0.57
+					}
 				}
 			]
 		},
@@ -38,13 +72,27 @@
 			"badges": [
 				{
 					"feature": 1,
-					"slot": "c5"
+					"slot": "c5",
+					"pos": {
+						"x": -0.327,
+						"y": -0.572
+					}
 				}
 			]
 		},
 		"borgo.szpon": {
 			"front": "skins/borgo/retro/szpon_front.png",
-			"turn": 1
+			"turn": 1,
+			"badges": [
+				{
+					"feature": 2,
+					"slot": "c5",
+					"pos": {
+						"x": -0.323,
+						"y": -0.575
+					}
+				}
+			]
 		},
 		"borgo.sieciarz": {
 			"front": "skins/borgo/retro/sieciarz_front.png",
@@ -52,7 +100,11 @@
 			"badges": [
 				{
 					"feature": 2,
-					"slot": "c2"
+					"slot": "c2",
+					"pos": {
+						"x": 0.336,
+						"y": 0.567
+					}
 				}
 			]
 		},
@@ -62,11 +114,19 @@
 			"badges": [
 				{
 					"feature": 1,
-					"slot": "c5"
+					"slot": "c5",
+					"pos": {
+						"x": -0.323,
+						"y": -0.575
+					}
 				},
 				{
 					"feature": 2,
-					"slot": "c0"
+					"slot": "c0",
+					"pos": {
+						"x": 0.328,
+						"y": -0.573
+					}
 				}
 			]
 		},
@@ -84,7 +144,11 @@
 			"badges": [
 				{
 					"feature": 4,
-					"slot": "c2"
+					"slot": "c2",
+					"pos": {
+						"x": 0.326,
+						"y": 0.566
+					}
 				}
 			]
 		},

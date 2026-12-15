@@ -11,7 +11,25 @@
 	"order": 4,
 	"tiles": {
 		"hegemonia.sztab": {
-			"front": "skins/hegemonia/retro/sztab_front.png"
+			"front": "skins/hegemonia/retro/sztab_front.png",
+			"badges": [
+				{
+					"feature": 6,
+					"slot": "c5",
+					"pos": {
+						"x": -0.32,
+						"y": -0.569
+					}
+				},
+				{
+					"feature": 7,
+					"slot": "c2",
+					"pos": {
+						"x": 0.326,
+						"y": 0.573
+					}
+				}
+			]
 		},
 		"hegemonia.biegacz": {
 			"front": "skins/hegemonia/retro/biegacz_front.png",
@@ -19,11 +37,19 @@
 			"badges": [
 				{
 					"feature": 1,
-					"slot": "c5"
+					"slot": "c5",
+					"pos": {
+						"x": -0.323,
+						"y": -0.572
+					}
 				},
 				{
 					"feature": 2,
-					"slot": "c4"
+					"slot": "c4",
+					"pos": {
+						"x": -0.65,
+						"y": -0.006
+					}
 				}
 			]
 		},
@@ -33,7 +59,11 @@
 			"badges": [
 				{
 					"feature": 1,
-					"slot": "c5"
+					"slot": "c5",
+					"pos": {
+						"x": -0.326,
+						"y": -0.573
+					}
 				}
 			]
 		},
@@ -42,7 +72,11 @@
 			"badges": [
 				{
 					"feature": 3,
-					"slot": "c5"
+					"slot": "c5",
+					"pos": {
+						"x": -0.324,
+						"y": -0.565
+					}
 				}
 			]
 		},
@@ -52,11 +86,19 @@
 			"badges": [
 				{
 					"feature": 3,
-					"slot": "c5"
+					"slot": "c5",
+					"pos": {
+						"x": -0.323,
+						"y": -0.57
+					}
 				},
 				{
 					"feature": 4,
-					"slot": "c2"
+					"slot": "c2",
+					"pos": {
+						"x": 0.331,
+						"y": 0.567
+					}
 				}
 			]
 		},
@@ -75,7 +117,11 @@
 			"badges": [
 				{
 					"feature": 2,
-					"slot": "c5"
+					"slot": "c5",
+					"pos": {
+						"x": -0.323,
+						"y": -0.575
+					}
 				}
 			]
 		},
