@@ -1,5 +1,6 @@
 /*
- * The README stays true: every JSON example marked with a schema parses with it, and every query URL in it is accepted.
+ * The README stays true: every JSON example marked with a schema parses with it, examples of real records equal
+ * them, and every query URL in it is accepted.
  */
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -7,15 +8,13 @@ import * as schemas from '@hexbattle/schema';
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
 import { parseQuery } from '../tools/lib/query.ts';
+import { dataReader, findExamples, RECORD_SCHEMAS, shownRecord, statusVersion } from '../tools/lib/readme-examples.ts';
 
 const README = readFileSync(fileURLToPath(new URL('../README.md', import.meta.url)), 'utf8');
 
 /* * JSON examples */
 
-const EXAMPLES = [...README.matchAll(/```json\n([\s\S]*?)```\s*<!-- schema: (\w+) -->/g)].map((match) => ({
-	json: match[1] ?? '',
-	schema: match[2] ?? '',
-}));
+const EXAMPLES = findExamples(README);
 
 describe('README JSON examples', () => {
 	it('has examples to check', () => {
@@ -34,51 +33,36 @@ describe('README JSON examples', () => {
 
 /* * Examples that show real records must match the data (shortened only by leaving whole fields out) */
 
-const DATA = new URL('../data/', import.meta.url);
-const readData = (path: string): unknown => JSON.parse(readFileSync(fileURLToPath(new URL(path, DATA)), 'utf8'));
-const listOf = (path: string, key: string): { id: string }[] =>
-	(readData(path) as Record<string, { id: string }[]>)[key] ?? [];
+const read = dataReader(fileURLToPath(new URL('../data/', import.meta.url)));
 const SCHEMA_VERSION = (
 	JSON.parse(readFileSync(fileURLToPath(new URL('../packages/schema/package.json', import.meta.url)), 'utf8')) as {
 		version: string;
 	}
 ).version;
+const DATASET_VERSION = (
+	JSON.parse(readFileSync(fileURLToPath(new URL('../package.json', import.meta.url)), 'utf8')) as { version: string }
+).version;
 
-/** Fields an example may leave out to stay short; any other field of the record must be shown, so new fields reach the README. */
-const SHORTENED: Record<string, string[]> = { ReleaseArmy: ['tiles'] };
+const RECORD_EXAMPLES = EXAMPLES.filter(({ schema }) => RECORD_SCHEMAS.includes(schema));
 
-/** The data record an example shows, without its shortened fields; undefined = not a real record. */
-function realRecord(schema: string, example: Record<string, unknown>): unknown {
-	const id = String(example.id);
-	const army = id.split('.')[0] ?? '';
-	const records: Record<string, () => unknown> = {
-		ReleaseArmy: () => readData(`armies/${id}.json`),
-		ReleaseTile: () =>
-			(readData(`armies/${army}.json`) as { tiles: { id: string }[] }).tiles.find((t) => t.id === id),
-		Mechanic: () => listOf('mechanics.json', 'mechanics').find((m) => m.id === id),
-		MarkerType: () => listOf('markers.json', 'markers').find((m) => m.id === id),
-	};
-	const record = records[schema]?.() as Record<string, unknown> | undefined;
-	if (record === undefined) return undefined;
-	const left = SHORTENED[schema] ?? [];
-	return Object.fromEntries(Object.entries(record).filter(([key]) => !left.includes(key)));
-}
-
-const RECORD_EXAMPLES = EXAMPLES.filter(({ schema }) =>
-	['ReleaseArmy', 'ReleaseTile', 'Mechanic', 'MarkerType'].includes(schema),
-);
-
+// ? pnpm readme:sync rewrites these examples from the data (the dashboard runs it on every publication)
 describe('README examples match the data', () => {
-	it('index example names the current schema version', () => {
+	it('index example names the current schema and data versions', () => {
 		const index = EXAMPLES.find(({ schema }) => schema === 'Index');
-		const meta = (JSON.parse(index?.json ?? '{}') as { meta?: { schema_version?: string } }).meta;
+		const meta = (
+			JSON.parse(index?.json ?? '{}') as { meta?: { schema_version?: string; dataset_version?: string } }
+		).meta;
 		expect(meta?.schema_version).toBe(SCHEMA_VERSION);
+		expect(meta?.dataset_version).toBe(DATASET_VERSION);
+	});
+	it('status line names the current data release', () => {
+		expect(statusVersion(README)).toBe(DATASET_VERSION);
 	});
 	it.each(RECORD_EXAMPLES)('$schema example equals its record in data/', ({ json, schema }) => {
 		const example = JSON.parse(json) as Record<string, unknown>;
 		// ? `derived` is computed by the build, so it is not in the source data
 		const shown = Object.fromEntries(Object.entries(example).filter(([key]) => key !== 'derived'));
-		const record = realRecord(schema, example);
+		const record = shownRecord(schema, String(example.id), read);
 		expect(record, `${String(example.id)} is not in data/`).toBeDefined();
 		expect(shown).toEqual(record);
 	});

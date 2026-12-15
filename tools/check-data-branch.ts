@@ -1,6 +1,7 @@
 /*
  * Checks that a data branch (data/…, opened by the dashboard) changes only the data compared with its base: the
- * CI runs it on such pull requests, so a branch that touches code, workflows or dependencies never merges.
+ * CI runs it on such pull requests (before anything is installed), so a branch that touches code, workflows or
+ * dependencies never merges.
  * Usage: node tools/check-data-branch.ts <base-commit>
  */
 import { execFileSync } from 'node:child_process';
@@ -16,10 +17,15 @@ const git = (...args: string[]) => execFileSync('git', args, { encoding: 'utf8' 
 const files = git('diff', '--name-only', `${base}...HEAD`)
 	.split('\n')
 	.filter((file) => file !== '');
-const packageJson = files.includes('package.json')
-	? { base: git('show', `${base}:package.json`), head: git('show', 'HEAD:package.json') }
-	: undefined;
-const problems = dataBranchProblems(files, packageJson);
+/** a file at the base and at the branch, when the branch changed it */
+const change = (file: string) =>
+	files.includes(file) ? { base: git('show', `${base}:${file}`), head: git('show', `HEAD:${file}`) } : undefined;
+const packageJson = change('package.json');
+const readme = change('README.md');
+const problems = dataBranchProblems(files, {
+	...(packageJson && { 'package.json': packageJson }),
+	...(readme && { 'README.md': readme }),
+});
 if (problems.length > 0) {
 	for (const problem of problems) console.error(`✖ ${problem}`);
 	process.exit(1);
