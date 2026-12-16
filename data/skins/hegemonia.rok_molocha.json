@@ -84,7 +84,25 @@
 			]
 		},
 		"hegemonia.gladiator": {
-			"front": "skins/hegemonia/rok_molocha/gladiator_front.png"
+			"front": "skins/hegemonia/rok_molocha/gladiator_front.png",
+			"badges": [
+				{
+					"feature": 6,
+					"slot": "c3",
+					"pos": {
+						"x": -0.289,
+						"y": 0.489
+					}
+				},
+				{
+					"feature": 7,
+					"slot": "c2",
+					"pos": {
+						"x": 0.307,
+						"y": 0.481
+					}
+				}
+			]
 		},
 		"hegemonia.uniwersalny_zolnierz": {
 			"front": "skins/hegemonia/rok_molocha/uniwersalny_zolnierz_front.png",
