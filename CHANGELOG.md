@@ -2,6 +2,10 @@
 
 Data releases of the HexBattle Online data API (`dataset_version` in `/v1/index.json`). Dates are Europe/Warsaw dates.
 
+## 0.9.6 – 2026-12-20
+
+- Cechy czterech Sztabów (premia do strzału Molocha, do ciosu Hegemonii, do Inicjatywy Borgo, dodatkowa Inicjatywa Posterunku) działają na „sojusznicze” jednostki zamiast „własnych” – w grze drużynowej także na jednostki sojusznika (Kodeks Neuroshimy Hex 6.5.1.2.1)
+
 ## 0.9.5 – 2026-12-16
 
 - Gladiator badges position fix
