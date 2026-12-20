@@ -288,7 +288,7 @@
 			],
 			"official": true,
 			"description": {
-				"pl": "Wszystkie własne jednostki sąsiadujące ze Sztabem mają +1 do każdego strzału. Premia nie działa na Gaussa ani na sam Sztab. Nie działa, gdy Sztab jest zasieciowany."
+				"pl": "Wszystkie sojusznicze jednostki sąsiadujące ze Sztabem mają +1 do każdego strzału. Premia nie działa na Gaussa ani na sam Sztab. Nie działa, gdy Sztab jest zasieciowany."
 			}
 		},
 		{
@@ -307,7 +307,7 @@
 			],
 			"official": true,
 			"description": {
-				"pl": "Wszystkie własne jednostki sąsiadujące ze Sztabem mają +1 do każdego ciosu. Premia nie działa na sam Sztab. Nie działa, gdy Sztab jest zasieciowany."
+				"pl": "Wszystkie sojusznicze jednostki sąsiadujące ze Sztabem mają +1 do każdego ciosu. Premia nie działa na sam Sztab. Nie działa, gdy Sztab jest zasieciowany."
 			}
 		},
 		{
@@ -326,7 +326,7 @@
 			],
 			"official": true,
 			"description": {
-				"pl": "Wszystkie własne jednostki sąsiadujące ze Sztabem mają +1 do każdej swojej Inicjatywy. Premia nie działa na sam Sztab. Nie działa, gdy Sztab jest zasieciowany."
+				"pl": "Wszystkie sojusznicze jednostki sąsiadujące ze Sztabem mają +1 do każdej swojej Inicjatywy. Premia nie działa na sam Sztab. Nie działa, gdy Sztab jest zasieciowany."
 			}
 		},
 		{
@@ -352,7 +352,7 @@
 			],
 			"official": true,
 			"description": {
-				"pl": "Wszystkie własne jednostki sąsiadujące ze Sztabem wykonują dodatkowy atak w najbliższym niższym segmencie Inicjatywy, w którym jeszcze nie atakowały (nie niżej niż 0). Jedno źródło daje jeden dodatkowy atak w Bitwie. Nie działa na sam Sztab ani gdy Sztab jest zasieciowany."
+				"pl": "Wszystkie sojusznicze jednostki sąsiadujące ze Sztabem wykonują dodatkowy atak w najbliższym niższym segmencie Inicjatywy, w którym jeszcze nie atakowały (nie niżej niż 0). Jedno źródło daje jeden dodatkowy atak w Bitwie. Nie działa na sam Sztab ani gdy Sztab jest zasieciowany."
 			}
 		},
 		{
